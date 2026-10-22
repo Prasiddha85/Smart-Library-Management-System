@@ -1,0 +1,135 @@
+
+{% extends 'home/base.html' %}
+
+{% block title %}My Dashboard | Smart Library{% endblock %}
+
+{% block content %}
+
+<!-- Hero Banner -->
+<section class="member-welcome">
+    <div class="hero-content">
+        <p class="welcome-label">YOUR PERSONAL LIBRARY</p>
+
+        <h1>Welcome to Your Library</h1>
+
+        <p class="welcome-description">
+            Discover your next great read, explore new ideas,
+            and let every book take you somewhere new.
+        </p>
+
+        <a href="#" class="btn slms-primary-btn">
+            Explore Books
+        </a>
+    </div>
+</section>
+
+
+<!-- Library Search -->
+<section class="library-search-section">
+
+    <div class="search-heading">
+        <h2>Find Your Next Read</h2>
+        <p>Search the library by title, author, or category.</p>
+    </div>
+
+    <form class="library-search-form" action="#" method="get">
+        <div class="search-input-wrapper">
+
+            <span class="search-icon" aria-hidden="true">⌕</span>
+
+            <input
+                type="search"
+                name="q"
+                class="form-control library-search-input"
+                placeholder="Search books, authors, or categories..."
+                aria-label="Search books, authors, or categories"
+            >
+
+            <button type="submit" class="btn library-search-btn">
+                Search Catalog
+            </button>
+
+        </div>
+    </form>
+
+</section>
+
+
+<!-- Member Dashboard Cards -->
+<section class="member-dashboard-section">
+
+    <div class="section-heading">
+        <h2>Your Library</h2>
+        <p>Everything you need to manage your reading.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Borrowings -->
+        <div class="col-md-6 col-xl-3">
+            <div class="member-card">
+                <div class="member-card-icon" aria-hidden="true">📚</div>
+
+                <h3>My Borrowings</h3>
+
+                <p>
+                    View the books you currently have borrowed
+                    from the library.
+                </p>
+
+                <a href="#">View Borrowings →</a>
+            </div>
+        </div>
+
+        <!-- Due Dates -->
+        <div class="col-md-6 col-xl-3">
+            <div class="member-card">
+                <div class="member-card-icon" aria-hidden="true">📅</div>
+
+                <h3>Due Dates</h3>
+
+                <p>
+                    Keep track of return dates and stay updated
+                    on your borrowed books.
+                </p>
+
+                <a href="#">Check Due Dates →</a>
+            </div>
+        </div>
+
+        <!-- Book Catalog -->
+        <div class="col-md-6 col-xl-3">
+            <div class="member-card">
+                <div class="member-card-icon" aria-hidden="true">🔎</div>
+
+                <h3>Book Catalog</h3>
+
+                <p>
+                    Explore the library collection and discover
+                    books that interest you.
+                </p>
+
+                <a href="#">Browse Catalog →</a>
+            </div>
+        </div>
+
+        <!-- Member Profile -->
+        <div class="col-md-6 col-xl-3">
+            <div class="member-card">
+                <div class="member-card-icon" aria-hidden="true">👤</div>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    View your account information and manage
+                    your personal details.
+                </p>
+
+                <a href="#">View Profile →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

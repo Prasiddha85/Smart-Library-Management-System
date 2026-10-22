@@ -17,9 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+from apps.home.views import dashboard
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/accounts/', include('apps.accounts.api.urls')),
     path('api/books/', include('apps.books.api.urls')),
     path('api/circulation/',include('apps.circulation.api.urls')),
+    #frontend urls
+    path('smart-library/', include('apps.home.urls')),
 ]

@@ -1,0 +1,424 @@
+
+/* ==========================================
+   SMART LIBRARY MANAGEMENT SYSTEM
+   Classic Academic Library Design
+========================================== */
+
+:root {
+    --slms-cream: #E6E2DA;
+    --slms-charcoal: #101111;
+    --slms-emerald: #154230;
+    --slms-burgundy: #5D1E21;
+    --slms-gold: #A6824A;
+    --slms-white: #FFFFFF;
+
+    --slms-border: #D4CEC3;
+    --slms-muted: #514D46;
+    --slms-gold-light: #E6C995;
+}
+
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
+body {
+    margin: 0;
+    background-color: var(--slms-cream);
+    color: var(--slms-charcoal);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.slms-main-content {
+    min-height: calc(100vh - 75px);
+    padding: 35px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.navbar-brand {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.slms-navbar {
+    background-color: var(--slms-emerald);
+    padding: 14px 0;
+    border-bottom: 3px solid var(--slms-gold);
+}
+
+.slms-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--slms-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.45rem;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+}
+
+.slms-brand:hover,
+.slms-brand:focus {
+    color: var(--slms-white);
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--slms-gold);
+    border-radius: 50%;
+    color: var(--slms-gold-light);
+    font-size: 1rem;
+}
+
+.brand-name {
+    color: var(--slms-white);
+}
+
+.slms-navbar .nav-link {
+    color: var(--slms-white);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 10px 15px;
+    transition: color 0.2s ease;
+}
+
+.slms-navbar .nav-link:hover,
+.slms-navbar .nav-link:focus {
+    color: var(--slms-gold-light);
+}
+
+.slms-navbar .navbar-toggler {
+    border: 1px solid var(--slms-gold);
+}
+
+.slms-navbar .navbar-toggler:focus {
+    box-shadow: 0 0 0 0.2rem rgba(166, 130, 74, 0.35);
+}
+
+
+/* ==========================================
+   HERO BANNER
+========================================== */
+
+.member-welcome {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 380px;
+    padding: 50px;
+
+    margin-bottom: 40px;
+    border-left: 5px solid var(--slms-gold);
+    border-radius: 8px;
+
+    background-color: var(--slms-emerald);
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(21, 66, 48, 0.97) 0%,
+            rgba(21, 66, 48, 0.88) 45%,
+            rgba(21, 66, 48, 0.30) 100%
+        ),
+        url("../images/library-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.welcome-label {
+    color: var(--slms-gold-light);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.member-welcome h1 {
+    color: var(--slms-white);
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.welcome-description {
+    max-width: 600px;
+    color: var(--slms-white);
+    line-height: 1.9;
+    margin-bottom: 26px;
+}
+
+
+/* ==========================================
+   PRIMARY BUTTON
+========================================== */
+
+.slms-primary-btn {
+    display: inline-block;
+    background-color: var(--slms-gold);
+    color: var(--slms-charcoal);
+    padding: 12px 24px;
+    border: 1px solid var(--slms-gold);
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.slms-primary-btn:hover,
+.slms-primary-btn:focus {
+    background-color: #C09A60;
+    border-color: #C09A60;
+    color: var(--slms-charcoal);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   LIBRARY SEARCH
+========================================== */
+
+.library-search-section {
+    margin-bottom: 45px;
+    padding: 32px;
+    background-color: var(--slms-white);
+    border: 1px solid var(--slms-border);
+    border-radius: 6px;
+}
+
+.search-heading {
+    margin-bottom: 22px;
+}
+
+.search-heading h2 {
+    color: var(--slms-emerald);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.search-heading p {
+    color: var(--slms-muted);
+    margin-bottom: 0;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border: 1px solid #C9C2B6;
+    border-radius: 5px;
+    background-color: var(--slms-white);
+}
+
+.search-icon {
+    padding-left: 10px;
+    color: var(--slms-emerald);
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.library-search-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 8px;
+    border: none;
+    background-color: transparent;
+    color: var(--slms-charcoal);
+    box-shadow: none !important;
+}
+
+.library-search-input:focus {
+    outline: none;
+}
+
+.library-search-btn {
+    flex-shrink: 0;
+    padding: 12px 22px;
+    border: 1px solid var(--slms-gold);
+    border-radius: 4px;
+    background-color: var(--slms-gold);
+    color: var(--slms-charcoal);
+    font-weight: 700;
+}
+
+.library-search-btn:hover,
+.library-search-btn:focus {
+    border-color: #C09A60;
+    background-color: #C09A60;
+    color: var(--slms-charcoal);
+}
+
+
+/* ==========================================
+   SECTION HEADINGS
+========================================== */
+
+.member-dashboard-section {
+    margin-bottom: 45px;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: var(--slms-emerald);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--slms-muted);
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   MEMBER DASHBOARD CARDS
+========================================== */
+
+.member-card {
+    height: 100%;
+    padding: 28px 24px;
+    background-color: var(--slms-white);
+    border: 1px solid var(--slms-border);
+    border-top: 3px solid var(--slms-emerald);
+    border-radius: 6px;
+
+    display: flex;
+    flex-direction: column;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(16, 17, 17, 0.08);
+}
+
+.member-card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+}
+
+.member-card h3 {
+    color: var(--slms-emerald);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.member-card p {
+    flex-grow: 1;
+    color: var(--slms-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.member-card a {
+    align-self: flex-start;
+    color: var(--slms-burgundy);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.member-card a:hover,
+.member-card a:focus {
+    color: var(--slms-emerald);
+    text-decoration: underline;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 991.98px) {
+    .slms-navbar .navbar-nav {
+        align-items: stretch !important;
+        padding-top: 12px;
+    }
+
+    .slms-navbar .nav-link {
+        padding: 10px 4px;
+    }
+
+    .slms-main-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .member-welcome {
+        min-height: 320px;
+        padding: 32px 24px;
+        background-position: center;
+    }
+
+    .section-heading h2 {
+        font-size: 1.7rem;
+    }
+
+    .library-search-section {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .slms-main-content {
+        padding: 20px 15px;
+    }
+
+    .member-welcome {
+        padding: 28px 20px;
+    }
+
+    .library-search-section {
+        padding: 22px 16px;
+    }
+
+    .search-input-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .library-search-input {
+        flex: 1;
+    }
+
+    .library-search-btn {
+        width: 100%;
+    }
+}
