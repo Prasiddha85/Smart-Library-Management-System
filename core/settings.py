@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     # Project apps
     'apps.accounts',
     'apps.books',
+    'apps.circulation',
      # Third-party apps
     'rest_framework',
     'drf_spectacular',
