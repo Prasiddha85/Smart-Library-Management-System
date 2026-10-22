@@ -29,3 +29,15 @@ class Circulation(models.Model):
 
     class Meta:
         db_table = 'circulation'
+
+
+class Reservation(models.Model):
+    member = models.ForeignKey(User,on_delete=models.CASCADE,related_name='reservations')
+    book = models.ForeignKey(Book,on_delete=models.CASCADE)
+    reserved_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.member.username} - {self.book.title}"
+
+    class Meta:
+        db_table='reservation'
