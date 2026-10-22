@@ -324,7 +324,6 @@
 .book-author {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 1;
     overflow: hidden;
     margin: 0 0 8px;
     color: #625F58;

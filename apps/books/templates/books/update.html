@@ -1,0 +1,40 @@
+
+{% extends "home/librarian_base.html" %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/book_forms.css' %}">
+
+<div class="book-form-page">
+    <div class="book-form-wrapper">
+
+        <div class="book-form-card">
+            <div class="book-form-header">
+                <h2>Update Book</h2>
+                <p>Review and update the selected book's details.</p>
+            </div>
+
+            <div class="book-form-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <div class="book-form-actions">
+                        <button type="submit"
+                                class="book-form-btn btn-update">
+                            Save Changes
+                        </button>
+
+                        <a href="{% url 'book-librarian' %}"
+                           class="book-form-btn btn-cancel">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

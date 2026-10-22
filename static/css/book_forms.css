@@ -1,0 +1,251 @@
+/* =========================================
+   SLMS BOOK FORMS
+   ========================================= */
+
+:root {
+    --cream: #E6E2DA;
+    --charcoal: #101111;
+    --emerald: #154230;
+    --burgundy: #5D1E21;
+    --gold: #A6824A;
+    --white: #FFFFFF;
+    --border: #D4CEC3;
+    --muted: #514D46;
+    --light-gold: #E6C995;
+}
+
+/* Center the form in the available page area */
+.book-form-page {
+    min-height: calc(100vh - 100px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: var(--cream);
+}
+
+.book-form-wrapper {
+    width: 100%;
+    max-width: 720px;
+}
+
+/* Main form card */
+.book-form-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(16, 17, 17, 0.09);
+}
+
+.book-form-header {
+    padding: 28px 32px;
+    background: var(--emerald);
+    color: var(--white);
+    border-bottom: 4px solid var(--gold);
+}
+
+.book-form-header h2 {
+    margin: 0 0 8px;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.book-form-header p {
+    margin: 0;
+    color: #E6E2DA;
+    font-size: 0.95rem;
+}
+
+.book-form-body {
+    padding: 32px;
+}
+
+/* Django form.as_p output */
+.book-form-body form p {
+    margin-bottom: 22px;
+}
+
+.book-form-body form p label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--charcoal);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.book-form-body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.book-form-body select,
+.book-form-body textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FFFEFC;
+    color: var(--charcoal);
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.book-form-body textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.book-form-body input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px dashed var(--gold);
+    border-radius: 9px;
+    background: #FBF8F1;
+}
+
+.book-form-body input:focus,
+.book-form-body select:focus,
+.book-form-body textarea:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(21, 66, 48, 0.12);
+}
+
+.book-form-body input[type="checkbox"],
+.book-form-body input[type="radio"] {
+    accent-color: var(--emerald);
+}
+
+.book-form-body .helptext,
+.book-form-body form p .helptext {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.book-form-body ul.errorlist {
+    margin: 6px 0;
+    padding: 0;
+    color: var(--burgundy);
+    font-size: 0.88rem;
+    list-style: none;
+}
+
+.book-form-body .errorlist + input,
+.book-form-body .errorlist + select,
+.book-form-body .errorlist + textarea {
+    border-color: var(--burgundy);
+}
+
+/* Buttons */
+.book-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.book-form-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    text-decoration: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.book-form-btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-create {
+    background: var(--emerald);
+    color: var(--white);
+}
+
+.btn-create:hover {
+    background: #103426;
+    color: var(--white);
+}
+
+.btn-update {
+    background: var(--gold);
+    color: var(--white);
+}
+
+.btn-update:hover {
+    background: #89683A;
+    color: var(--white);
+}
+
+.btn-delete {
+    background: var(--burgundy);
+    color: var(--white);
+}
+
+.btn-delete:hover {
+    background: #431619;
+    color: var(--white);
+}
+
+.btn-cancel {
+    background: var(--white);
+    color: var(--charcoal);
+    border-color: var(--border);
+}
+
+.btn-cancel:hover {
+    background: var(--cream);
+    color: var(--charcoal);
+}
+
+/* Delete confirmation */
+.delete-warning {
+    margin-bottom: 24px;
+    padding: 18px;
+    border: 1px solid #D8B5B6;
+    border-left: 4px solid var(--burgundy);
+    border-radius: 9px;
+    background: #FBF3F2;
+    color: var(--charcoal);
+}
+
+.delete-book-name {
+    display: block;
+    margin-top: 8px;
+    color: var(--burgundy);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Smaller screens */
+@media (max-width: 576px) {
+    .book-form-page {
+        padding: 24px 12px;
+    }
+
+    .book-form-header {
+        padding: 23px 22px;
+    }
+
+    .book-form-body {
+        padding: 22px;
+    }
+
+    .book-form-actions {
+        flex-direction: column;
+    }
+
+    .book-form-btn {
+        width: 100%;
+    }
+}

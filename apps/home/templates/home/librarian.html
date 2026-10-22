@@ -1,11 +1,11 @@
 
-{% extends 'home/base.html' %}
+{% extends 'home/librarian_base.html' %}
 {% load static %}
 
 {% block title %}Librarian Dashboard | Smart Library{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/librarian.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -54,7 +54,7 @@
                     and manage the library catalog.
                 </p>
 
-                <a href="{% url 'books' %}">Manage Collection →</a>
+                <a href="{% url 'book-librarian' %}">Manage Collection →</a>
 
             </div>
         </div>

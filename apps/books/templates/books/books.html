@@ -1,5 +1,5 @@
 
-{% extends 'home/base.html' %}
+{% extends 'home/member_base.html' %}
 {% load static %}
 
 {% block title %}Book Catalogue | Smart Library{% endblock %}
@@ -93,7 +93,7 @@
             </p>
         {% endif %}
 
-        <!-- Book Grid -->
+        <!-- Five-Column Grid -->
         <div class="book-grid">
 
             {% for i in books %}
@@ -108,7 +108,6 @@
                                 src="{{ i.cover_image.url }}"
                                 alt="Cover of {{ i.title }}"
                                 class="book-cover-image"
-                                loading="lazy"
                             >
                         {% else %}
                             <div class="cover-placeholder">
@@ -146,7 +145,7 @@
                         <!-- Price -->
                         <div class="book-price">
                             <span class="price-label">PRICE</span>
-                            <strong>Rs. {{ i.price|floatformat:2 }}</strong>
+                            <strong>Rs. {{ i.price }}</strong>
                         </div>
 
                         <!-- Availability -->
