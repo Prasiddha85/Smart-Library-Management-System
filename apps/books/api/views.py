@@ -4,6 +4,8 @@ from rest_framework import status
 from apps.books.models import Book
 from apps.books.api.serializer import BookSerializer
 from django.shortcuts import get_object_or_404
+from apps.accounts.api.permissions import Librarian
+from rest_framework.permissions import AllowAny
 
 class BookView(GenericAPIView):
     queryset = Book.objects.all()
@@ -25,21 +27,6 @@ class BookView(GenericAPIView):
         else:
             return Response(serializer.errors)
 
-    def put(self,request, *args, **kwargs):
-        id = request.GET.get('id')
-        if not id:
-            return Response({
-                "message":"Please provide id in request parameter"
-            },status.HTTP_400_BAD_REQUEST)
-        data = get_object_or_404(Book, id=id)
-        serialzier = self.get_serializer(data, data=request.data)
-        if serialzier.is_valid():
-            serialzier.save()
-            return Response({
-                "message":"Book Updated Successfully"
-            })
-        else:
-            return Response(serialzier.errors, status.HTTP_400_BAD_REQUEST)
 
 
 
