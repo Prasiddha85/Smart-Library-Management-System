@@ -1,0 +1,88 @@
+
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block title %}Book Catalog | Smart Library{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/books.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Catalog Header -->
+<section class="catalog-header">
+
+    <div>
+        <p class="catalog-eyebrow">EXPLORE THE COLLECTION</p>
+
+        <h1>Book Catalog</h1>
+
+        <p>
+            Discover books, explore different subjects,
+            and find your next great read.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- Catalog Search -->
+<section class="library-search-section catalog-search">
+
+    <div class="search-heading">
+        <h2>Find a Book</h2>
+        <p>Search by title, author, or category.</p>
+    </div>
+
+    <form action="{% url 'books' %}" method="get"
+          class="library-search-form">
+
+        <div class="search-input-wrapper">
+
+            <span class="search-icon" aria-hidden="true">⌕</span>
+
+            <input
+                type="search"
+                name="q"
+                class="form-control library-search-input"
+                placeholder="Enter a book title, author, or category..."
+                aria-label="Search the book catalog"
+                value="{{ request.GET.q|default:'' }}"
+            >
+
+            <button type="submit" class="btn library-search-btn">
+                Search
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+
+<!-- Book Collection -->
+<section class="catalog-collection">
+
+    <div class="section-heading">
+        <h2>Explore Our Books</h2>
+        <p>Browse the collection available through your library.</p>
+    </div>
+
+    <div class="catalog-empty-state">
+
+        <div class="catalog-empty-icon" aria-hidden="true">📚</div>
+
+        <h3>Your Next Read Awaits</h3>
+
+        <p>
+            The book collection will appear here once we connect
+            this page to the library database.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

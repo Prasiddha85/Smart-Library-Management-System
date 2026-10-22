@@ -1,7 +1,6 @@
 
 /* ==========================================
-   SMART LIBRARY MANAGEMENT SYSTEM
-   Classic Academic Library Design
+   SLMS BASE STYLES
 ========================================== */
 
 :root {
@@ -17,9 +16,7 @@
     --slms-gold-light: #E6C995;
 }
 
-/* ==========================================
-   GLOBAL STYLES
-========================================== */
+/* Global */
 
 body {
     margin: 0;
@@ -27,11 +24,6 @@ body {
     color: var(--slms-charcoal);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
-}
-
-.slms-main-content {
-    min-height: calc(100vh - 75px);
-    padding: 35px;
 }
 
 h1,
@@ -42,10 +34,12 @@ h4,
     font-family: Georgia, "Times New Roman", serif;
 }
 
+.slms-main-content {
+    min-height: calc(100vh - 75px);
+    padding: 35px;
+}
 
-/* ==========================================
-   NAVBAR
-========================================== */
+/* Navbar */
 
 .slms-navbar {
     background-color: var(--slms-emerald);
@@ -107,83 +101,15 @@ h4,
     box-shadow: 0 0 0 0.2rem rgba(166, 130, 74, 0.35);
 }
 
-
-/* ==========================================
-   HERO BANNER
-========================================== */
-
-.member-welcome {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-
-    display: flex;
-    align-items: center;
-
-    min-height: 380px;
-    padding: 50px;
-
-    margin-bottom: 40px;
-    border-left: 5px solid var(--slms-gold);
-    border-radius: 8px;
-
-    background-color: var(--slms-emerald);
-
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(21, 66, 48, 0.97) 0%,
-            rgba(21, 66, 48, 0.88) 45%,
-            rgba(21, 66, 48, 0.30) 100%
-        ),
-        url("../images/library-hero.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-    max-width: 650px;
-}
-
-.welcome-label {
-    color: var(--slms-gold-light);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.member-welcome h1 {
-    color: var(--slms-white);
-    font-size: clamp(2rem, 4vw, 3.1rem);
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 18px;
-}
-
-.welcome-description {
-    max-width: 600px;
-    color: var(--slms-white);
-    line-height: 1.9;
-    margin-bottom: 26px;
-}
-
-
-/* ==========================================
-   PRIMARY BUTTON
-========================================== */
+/* Shared Primary Button */
 
 .slms-primary-btn {
     display: inline-block;
-    background-color: var(--slms-gold);
-    color: var(--slms-charcoal);
     padding: 12px 24px;
     border: 1px solid var(--slms-gold);
     border-radius: 4px;
+    background-color: var(--slms-gold);
+    color: var(--slms-charcoal);
     font-weight: 700;
     text-decoration: none;
     transition:
@@ -193,16 +119,13 @@ h4,
 
 .slms-primary-btn:hover,
 .slms-primary-btn:focus {
-    background-color: #C09A60;
     border-color: #C09A60;
+    background-color: #C09A60;
     color: var(--slms-charcoal);
     transform: translateY(-2px);
 }
 
-
-/* ==========================================
-   LIBRARY SEARCH
-========================================== */
+/* Shared Search Form */
 
 .library-search-section {
     margin-bottom: 45px;
@@ -217,15 +140,15 @@ h4,
 }
 
 .search-heading h2 {
+    margin-bottom: 8px;
     color: var(--slms-emerald);
     font-size: 1.8rem;
     font-weight: 700;
-    margin-bottom: 8px;
 }
 
 .search-heading p {
-    color: var(--slms-muted);
     margin-bottom: 0;
+    color: var(--slms-muted);
 }
 
 .search-input-wrapper {
@@ -276,95 +199,7 @@ h4,
     color: var(--slms-charcoal);
 }
 
-
-/* ==========================================
-   SECTION HEADINGS
-========================================== */
-
-.member-dashboard-section {
-    margin-bottom: 45px;
-}
-
-.section-heading {
-    margin-bottom: 25px;
-}
-
-.section-heading h2 {
-    color: var(--slms-emerald);
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.section-heading p {
-    color: var(--slms-muted);
-    margin-bottom: 0;
-}
-
-
-/* ==========================================
-   MEMBER DASHBOARD CARDS
-========================================== */
-
-.member-card {
-    height: 100%;
-    padding: 28px 24px;
-    background-color: var(--slms-white);
-    border: 1px solid var(--slms-border);
-    border-top: 3px solid var(--slms-emerald);
-    border-radius: 6px;
-
-    display: flex;
-    flex-direction: column;
-
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-}
-
-.member-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(16, 17, 17, 0.08);
-}
-
-.member-card-icon {
-    font-size: 1.8rem;
-    margin-bottom: 18px;
-}
-
-.member-card h3 {
-    color: var(--slms-emerald);
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-}
-
-.member-card p {
-    flex-grow: 1;
-    color: var(--slms-muted);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-.member-card a {
-    align-self: flex-start;
-    color: var(--slms-burgundy);
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-decoration: none;
-}
-
-.member-card a:hover,
-.member-card a:focus {
-    color: var(--slms-emerald);
-    text-decoration: underline;
-}
-
-
-/* ==========================================
-   RESPONSIVE DESIGN
-========================================== */
+/* Responsive Base Layout */
 
 @media (max-width: 991.98px) {
     .slms-navbar .navbar-nav {
@@ -381,29 +216,9 @@ h4,
     }
 }
 
-@media (max-width: 767.98px) {
-    .member-welcome {
-        min-height: 320px;
-        padding: 32px 24px;
-        background-position: center;
-    }
-
-    .section-heading h2 {
-        font-size: 1.7rem;
-    }
-
-    .library-search-section {
-        padding: 24px 20px;
-    }
-}
-
 @media (max-width: 575.98px) {
     .slms-main-content {
         padding: 20px 15px;
-    }
-
-    .member-welcome {
-        padding: 28px 20px;
     }
 
     .library-search-section {

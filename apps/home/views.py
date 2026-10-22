@@ -9,3 +9,6 @@ def dashboard(request):
 
 def librarian_dashboard(request):
     return render(request,'home/librarian.html')
+
+def books(request):
+    return render(request, 'home/books.html')

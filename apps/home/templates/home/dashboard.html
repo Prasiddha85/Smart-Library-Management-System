@@ -1,11 +1,15 @@
-
 {% extends 'home/base.html' %}
+{% load static %}
 
 {% block title %}My Dashboard | Smart Library{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
 {% block content %}
 
-<!-- Hero Banner -->
+<!-- Welcome Banner -->
 <section class="member-welcome">
     <div class="hero-content">
         <p class="welcome-label">YOUR PERSONAL LIBRARY</p>
@@ -17,66 +21,32 @@
             and let every book take you somewhere new.
         </p>
 
-        <a href="#" class="btn slms-primary-btn">
-            Explore Books
+        <a href="#discover-books" class="btn slms-primary-btn">
+            Explore Books <span aria-hidden="true">↓</span>
         </a>
     </div>
 </section>
 
 
-<!-- Library Search -->
-<section class="library-search-section">
-
-    <div class="search-heading">
-        <h2>Find Your Next Read</h2>
-        <p>Search the library by title, author, or category.</p>
-    </div>
-
-    <form class="library-search-form" action="#" method="get">
-        <div class="search-input-wrapper">
-
-            <span class="search-icon" aria-hidden="true">⌕</span>
-
-            <input
-                type="search"
-                name="q"
-                class="form-control library-search-input"
-                placeholder="Search books, authors, or categories..."
-                aria-label="Search books, authors, or categories"
-            >
-
-            <button type="submit" class="btn library-search-btn">
-                Search Catalog
-            </button>
-
-        </div>
-    </form>
-
-</section>
-
-
-<!-- Member Dashboard Cards -->
+<!-- Manage Your Library -->
 <section class="member-dashboard-section">
-
     <div class="section-heading">
-        <h2>Your Library</h2>
-        <p>Everything you need to manage your reading.</p>
+        <p class="section-eyebrow">YOUR LIBRARY SPACE</p>
+        <h2>Manage Your Library</h2>
+        <p>Everything you need to manage your reading in one place.</p>
     </div>
 
     <div class="row g-4">
 
-        <!-- Borrowings -->
+        <!-- My Borrowings -->
         <div class="col-md-6 col-xl-3">
             <div class="member-card">
                 <div class="member-card-icon" aria-hidden="true">📚</div>
-
                 <h3>My Borrowings</h3>
-
                 <p>
                     View the books you currently have borrowed
                     from the library.
                 </p>
-
                 <a href="#">View Borrowings →</a>
             </div>
         </div>
@@ -85,14 +55,11 @@
         <div class="col-md-6 col-xl-3">
             <div class="member-card">
                 <div class="member-card-icon" aria-hidden="true">📅</div>
-
                 <h3>Due Dates</h3>
-
                 <p>
                     Keep track of return dates and stay updated
                     on your borrowed books.
                 </p>
-
                 <a href="#">Check Due Dates →</a>
             </div>
         </div>
@@ -101,35 +68,123 @@
         <div class="col-md-6 col-xl-3">
             <div class="member-card">
                 <div class="member-card-icon" aria-hidden="true">🔎</div>
-
                 <h3>Book Catalog</h3>
-
                 <p>
                     Explore the library collection and discover
                     books that interest you.
                 </p>
-
-                <a href="#">Browse Catalog →</a>
+                <a href="{% url 'books' %}">Browse Catalog →</a>
             </div>
         </div>
 
-        <!-- Member Profile -->
+        <!-- My Profile -->
         <div class="col-md-6 col-xl-3">
             <div class="member-card">
                 <div class="member-card-icon" aria-hidden="true">👤</div>
-
                 <h3>My Profile</h3>
-
                 <p>
                     View your account information and manage
                     your personal details.
                 </p>
-
                 <a href="#">View Profile →</a>
             </div>
         </div>
 
     </div>
+</section>
+
+
+<!-- Discover Books -->
+<section class="discover-books-section" id="discover-books">
+
+    <div class="discover-books-heading">
+        <div>
+            <p class="section-eyebrow">EXPLORE THE COLLECTION</p>
+            <h2>Discover Books</h2>
+            <p>Find your next favourite read from our collection.</p>
+        </div>
+
+        <a href="{% url 'books' %}" class="view-more-link">
+            View More <span aria-hidden="true">→</span>
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Sample Book 1 -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <article class="discover-book-card">
+                <div class="sample-book-cover cover-emerald">
+                    <span class="book-genre">FICTION</span>
+                    <span class="book-decoration" aria-hidden="true">✦</span>
+                    <h3>The Alchemist</h3>
+                    <p>Paulo Coelho</p>
+                </div>
+
+                <div class="discover-book-info">
+                    <h4>The Alchemist</h4>
+                    <p>Paulo Coelho</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- Sample Book 2 -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <article class="discover-book-card">
+                <div class="sample-book-cover cover-burgundy">
+                    <span class="book-genre">SELF-HELP</span>
+                    <span class="book-decoration" aria-hidden="true">✧</span>
+                    <h3>Atomic Habits</h3>
+                    <p>James Clear</p>
+                </div>
+
+                <div class="discover-book-info">
+                    <h4>Atomic Habits</h4>
+                    <p>James Clear</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- Sample Book 3 -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <article class="discover-book-card">
+                <div class="sample-book-cover cover-gold">
+                    <span class="book-genre">CLASSIC</span>
+                    <span class="book-decoration" aria-hidden="true">✦</span>
+                    <h3>1984</h3>
+                    <p>George Orwell</p>
+                </div>
+
+                <div class="discover-book-info">
+                    <h4>1984</h4>
+                    <p>George Orwell</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- Sample Book 4 -->
+        <div class="col-6 col-md-4 col-lg-3">
+            <article class="discover-book-card">
+                <div class="sample-book-cover cover-charcoal">
+                    <span class="book-genre">FANTASY</span>
+                    <span class="book-decoration" aria-hidden="true">✧</span>
+                    <h3>The Hobbit</h3>
+                    <p>J. R. R. Tolkien</p>
+                </div>
+
+                <div class="discover-book-info">
+                    <h4>The Hobbit</h4>
+                    <p>J. R. R. Tolkien</p>
+                </div>
+            </article>
+        </div>
+
+    </div>
+
+    <p class="sample-books-note">
+        Sample books for demonstration. Actual book records will be connected later.
+    </p>
+
 </section>
 
 {% endblock %}

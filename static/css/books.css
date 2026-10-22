@@ -1,0 +1,106 @@
+
+/* ==========================================
+   BOOK CATALOG STYLES
+========================================== */
+
+/* Catalog Header */
+
+.catalog-header {
+    display: flex;
+    align-items: center;
+    padding: 35px 40px;
+    margin-bottom: 30px;
+
+    background-color: var(--slms-emerald);
+    border-left: 5px solid var(--slms-gold);
+    border-radius: 6px;
+    color: var(--slms-white);
+}
+
+.catalog-eyebrow {
+    margin-bottom: 10px;
+    color: var(--slms-gold-light);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.catalog-header h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+}
+
+.catalog-header p:last-child {
+    max-width: 650px;
+    margin-bottom: 0;
+    color: #F0EDE7;
+    line-height: 1.8;
+}
+
+/* Catalog Search */
+
+.catalog-search {
+    margin-bottom: 40px;
+}
+
+/* Book Collection */
+
+.catalog-collection {
+    margin-bottom: 45px;
+}
+
+/* Empty Collection State */
+
+.catalog-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 280px;
+    padding: 40px 25px;
+
+    background-color: var(--slms-white);
+    border: 1px solid var(--slms-border);
+    border-radius: 6px;
+    text-align: center;
+}
+
+.catalog-empty-icon {
+    margin-bottom: 18px;
+    font-size: 3rem;
+}
+
+.catalog-empty-state h3 {
+    margin-bottom: 12px;
+    color: var(--slms-emerald);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.catalog-empty-state p {
+    max-width: 480px;
+    margin-bottom: 0;
+    color: var(--slms-muted);
+    line-height: 1.8;
+}
+
+/* Responsive Catalog */
+
+@media (max-width: 767.98px) {
+    .catalog-header {
+        padding: 30px 24px;
+    }
+
+    .catalog-empty-state {
+        min-height: 240px;
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .catalog-header {
+        padding: 25px 20px;
+    }
+}

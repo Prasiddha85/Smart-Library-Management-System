@@ -13,10 +13,11 @@
         rel="stylesheet"
     >
 
-    <!-- Custom CSS -->
+    <!-- Shared CSS -->
     {% load static %}
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
 
+    <!-- Page-Specific CSS -->
     {% block extra_css %}{% endblock %}
 </head>
 
@@ -27,7 +28,8 @@
         <div class="container-fluid px-4">
 
             <!-- Brand -->
-            <a class="navbar-brand slms-brand" href="#">
+            <a class="navbar-brand slms-brand"
+               href="{% url 'dashboard' %}">
                 <span class="brand-icon">SL</span>
                 <span class="brand-name">Smart Library</span>
             </a>
@@ -47,32 +49,43 @@
 
             <!-- Navigation Links -->
             <div class="collapse navbar-collapse" id="slmsNavbar">
-
                 <ul class="navbar-nav ms-auto align-items-lg-center">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Home</a>
+                        <a class="nav-link"
+                           href="{% url 'dashboard' %}">
+                            Home
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Books</a>
+                        <a class="nav-link"
+                           href="{% url 'books' %}">
+                            Books
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Members</a>
+                        <a class="nav-link" href="#">
+                            Members
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Circulation</a>
+                        <a class="nav-link" href="#">
+                            Circulation
+                        </a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Reports</a>
+                        <a class="nav-link" href="#">
+                            Reports
+                        </a>
                     </li>
 
                 </ul>
-
             </div>
+
         </div>
     </nav>
 
