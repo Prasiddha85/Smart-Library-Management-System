@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # Project apps
     'apps.accounts',
+    'apps.books',
      # Third-party apps
     'rest_framework',
     'drf_spectacular',
