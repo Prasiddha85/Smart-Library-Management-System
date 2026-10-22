@@ -1,0 +1,93 @@
+
+{% extends 'home/base.html' %}
+
+{% block title %}Librarian Dashboard | Smart Library{% endblock %}
+
+{% block content %}
+
+<!-- Librarian Welcome Banner -->
+<section class="member-welcome librarian-welcome">
+    <div class="hero-content">
+        <p class="welcome-label">LIBRARY MANAGEMENT</p>
+
+        <h1>Librarian Dashboard</h1>
+
+        <p class="welcome-description">
+            Manage your library collection, monitor book circulation,
+            and keep track of your library's daily activities.
+        </p>
+
+        <a href="#" class="btn slms-primary-btn">
+            Manage Books
+        </a>
+    </div>
+</section>
+
+
+<!-- Library Overview -->
+<section class="member-dashboard-section">
+
+    <div class="section-heading">
+        <h2>Library Overview</h2>
+        <p>A quick overview of your library management activities.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Books -->
+        <div class="col-md-6 col-xl-3">
+            <div class="member-card">
+                <div class="member-card-icon" aria-hidden="true">📚</div>
+                <h3>Book Collection</h3>
+                <p>
+                    Add new books, update book information,
+                    and manage the library catalog.
+                </p>
+                <a href="#">Manage Collection →</a>
+            </div>
+        </div>
+
+        <!-- Members -->
+        <div class="col-md-6 col-xl-3">
+            <div class="member-card">
+                <div class="member-card-icon" aria-hidden="true">👥</div>
+                <h3>Members</h3>
+                <p>
+                    View registered library members and
+                    manage their library accounts.
+                </p>
+                <a href="#">Manage Members →</a>
+            </div>
+        </div>
+
+        <!-- Circulation -->
+        <div class="col-md-6 col-xl-3">
+            <div class="member-card">
+                <div class="member-card-icon" aria-hidden="true">🔄</div>
+                <h3>Circulation</h3>
+                <p>
+                    Track borrowed books, process returns,
+                    and review upcoming due dates.
+                </p>
+                <a href="#">Manage Circulation →</a>
+            </div>
+        </div>
+
+        <!-- Reports -->
+        <div class="col-md-6 col-xl-3">
+            <div class="member-card">
+                <div class="member-card-icon" aria-hidden="true">📊</div>
+                <h3>Reports</h3>
+                <p>
+                    Review library activity and prepare
+                    reports about books and borrowing.
+                </p>
+                <a href="#">View Reports →</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

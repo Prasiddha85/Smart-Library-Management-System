@@ -6,3 +6,6 @@ from django.shortcuts import render
 
 def dashboard(request):
     return render(request,'home/dashboard.html')
+
+def librarian_dashboard(request):
+    return render(request,'home/librarian.html')
