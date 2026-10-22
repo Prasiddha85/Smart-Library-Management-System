@@ -28,7 +28,7 @@ urlpatterns = [
     #frontend urls
     path('smart-library/', include('apps.home.urls')),
     path('smart-library/books/', include('apps.books.urls')),
-    path('smart-library/members/', include('apps.accounts.urls')),
+    path('smart-library/accounts/', include('apps.accounts.urls')),
 ]
 if settings.DEBUG:
     urlpatterns += static(

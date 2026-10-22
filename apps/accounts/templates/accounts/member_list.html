@@ -1,0 +1,111 @@
+
+{% extends "home/librarian_base.html" %}
+{% load static %}
+
+{% block title %}Manage Members | SLMS{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/book_librarian.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <p class="text-uppercase small fw-semibold mb-1" style="color: #A6824A; letter-spacing: 2px;">
+                Smart Library Management System
+            </p>
+            <h2 class="fw-bold mb-1" style="color: #154230;">Member Management</h2>
+            <p class="mb-0 text-muted">View and manage registered user accounts.</p>
+        </div>
+
+        <a href="{% url 'member-create' %}" class="btn btn-success">
+            + Add Member
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-header border-0 py-3 px-4" style="background-color: #154230;">
+            <h5 class="mb-0 text-white">Registered Users</h5>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead style="background-color: #E6E2DA;">
+                        <tr>
+                            <th class="px-4 py-3">Username</th>
+                            <th class="py-3">Full Name</th>
+                            <th class="py-3">Email</th>
+                            <th class="py-3">Role</th>
+                            <th class="py-3 text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for member in members %}
+                        <tr>
+                            <td class="px-4 fw-semibold">{{ member.username }}</td>
+
+                            <td>
+                                {{ member.get_full_name|default:"—" }}
+                            </td>
+
+                            <td>{{ member.email|default:"—" }}</td>
+
+                            <td>
+                                {% if member.profile %}
+                                    <span class="badge rounded-pill text-bg-light border">
+                                        {{ member.profile.get_role_display }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge rounded-pill text-bg-secondary">
+                                        No profile
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="{% url 'member-update' member.pk %}"
+                                       class="btn btn-sm btn-outline-success">
+                                        Edit
+                                    </a>
+
+                                    <a href="{% url 'member-delete' member.pk %}"
+                                       class="btn btn-sm btn-outline-danger">
+                                        Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <h6 class="fw-semibold">No users found</h6>
+                                <p class="text-muted mb-3">
+                                    Add a user to get started.
+                                </p>
+                                <a href="{% url 'member-create' %}"
+                                   class="btn btn-success">
+                                    Add First Member
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer bg-white border-0 px-4 py-3">
+            <small class="text-muted">
+                Total users displayed: {{ members|length }}
+            </small>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
