@@ -6,11 +6,13 @@ from rest_framework import status
 from django.shortcuts import get_object_or_404
 from apps.circulation.models import Circulation, Status
 from apps.circulation.api.serializer import CirculationSerializer
+from apps.accounts.api.permissions import Librarian
 
 
 class RenewBookView(GenericAPIView):
     queryset = Circulation.objects.all()
     serializer_class = CirculationSerializer
+    permission_classes=[Librarian]
 
     def post(self, request, id):
         circulation = get_object_or_404(Circulation, id=id)
