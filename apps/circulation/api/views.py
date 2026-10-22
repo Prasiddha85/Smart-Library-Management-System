@@ -5,10 +5,12 @@ from rest_framework import status
 from apps.circulation.models import Circulation, Status
 from apps.circulation.api.serializer import CirculationSerializer
 from django.shortcuts import get_object_or_404
+from apps.accounts.api.permissions import Librarian
 
 class CirculationView(GenericAPIView):
     queryset = Circulation.objects.all()
     serializer_class = CirculationSerializer
+    permission_classes=[Librarian]
 
     def get(self, request, *args, **kwargs):
         data = Circulation.objects.all()
@@ -28,14 +30,16 @@ class CirculationView(GenericAPIView):
                     {"message": "No copies of this book are available"},
                     status=status.HTTP_400_BAD_REQUEST #will say no copies available
                 )
-            serializer.save() #if copies are available then it saves the assignment 
-            book.available_copies -= 1
-            book.save(update_fields=['available_copies']) #it updates the field available copies
-            return Response(
-                {
-                    "message": "Book issued successfully",
-                },
-            )
+
+            else:
+                serializer.save(issued_by=request.user)
+                book.available_copies -= 1
+                book.save(update_fields=['available_copies']) #it updates the field available copies
+                return Response(
+                    {
+                        "message": "Book issued successfully",
+                    },
+                )
         
         else:
             return Response(
@@ -49,6 +53,7 @@ class CirculationView(GenericAPIView):
 class UpdateCirculationView(GenericAPIView):
     queryset = Circulation.objects.all() #this view can work with circulation records
     serializer_class = CirculationSerializer 
+    permission_classes=[Librarian]
 
     def get(self, request, id):
         data = get_object_or_404(Circulation, id=id)
@@ -60,7 +65,7 @@ class UpdateCirculationView(GenericAPIView):
         data = get_object_or_404(Circulation, id=id)
         serializer = self.get_serializer(data, data=request.data)
         if serializer.is_valid():
-            serializer.save()
+            serializer.save() #issued_by=librarian or admin hunxa 
             return Response({
                 "message":"Circulation Updated Successfully"
             })
@@ -80,6 +85,7 @@ class UpdateCirculationView(GenericAPIView):
 class ReturnBookView(GenericAPIView):
     queryset = Circulation.objects.all()
     serializer_class = CirculationSerializer
+    permission_classes=[Librarian]
 
     def post(self, request, id, *args, **kwargs):
         circulation = get_object_or_404(Circulation, id=id)

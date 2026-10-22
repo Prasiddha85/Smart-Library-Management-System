@@ -4,9 +4,7 @@ from django.contrib.auth.models import User
 from apps.books.models import Book
 
 class Status(models.TextChoices):
-        AVAILABLE = 'AVAILABLE','available'
         ISSUED = 'ISSUED', 'issued'
-        RESERVED = 'RESERVED','reserved'
         RETURNED = 'RETURNED', 'returned'
         LOST = 'LOST', 'lost'
         OVERDUE = 'OVERDUE','overdue'
@@ -19,7 +17,7 @@ class Circulation(models.Model):
     issued_at = models.DateTimeField(auto_now_add=True)
     due_date = models.DateField()
     returned_at = models.DateTimeField(null=True,blank=True)
-    status = models.CharField(max_length=20,choices=Status.choices,default=Status.AVAILABLE)
+    status = models.CharField(max_length=20,choices=Status.choices,default=Status.ISSUED)
     renewal_count = models.PositiveIntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

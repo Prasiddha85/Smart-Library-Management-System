@@ -4,7 +4,7 @@ class Librarian(BasePermission):
     def has_permission(self, request, view):
         return (
             request.user.is_authenticated #This checks whether the request comes from an authenticated user
-            and hasattr(request.user, 'userprofile') #it checks whether the user has a profile
+            and hasattr(request.user, 'profile') #it checks whether the user has a profile
             and request.user.profile.role == 'LIBRARIAN' #If the user's role is LIBRARIAN, the condition returns True. If it is MEMBER, it returns False
         )
 

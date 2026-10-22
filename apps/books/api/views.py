@@ -11,6 +11,11 @@ class BookView(GenericAPIView):
     queryset = Book.objects.all()
     serializer_class = BookSerializer
 
+    def get_permissions(self):
+        if self.request.method == 'GET':  #if request is to get than anyone can see
+            return [AllowAny()]
+        else:
+            return [Librarian()] #if not than librarian only
     def get(self, request, *args, **kwargs):
         data = Book.objects.all()
         serializer = self.get_serializer(data, many=True)
