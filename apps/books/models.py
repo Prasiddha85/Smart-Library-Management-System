@@ -39,7 +39,7 @@ class Book(models.Model):
     title = models.CharField(max_length=200, verbose_name='Book_Title')
     isbn = models.CharField(max_length=13,unique=True,null=True,blank=True)
     authors = models.ManyToManyField(Author, verbose_name='Authors_name')
-    category = models.ForeignKey(Category,on_delete=models.CASCADE)
+    category = models.ManyToManyField(Category,verbose_name='Book_Genre')
     publisher = models.ForeignKey(Publisher,on_delete=models.SET_NULL,null=True,blank=True)
     publication_year = models.PositiveIntegerField(null=True,blank=True)
     description = models.TextField(blank=True)
@@ -49,6 +49,7 @@ class Book(models.Model):
     available_copies = models.PositiveIntegerField(default=1)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    cover_image = models.ImageField(upload_to='book_covers/',blank=True,null=True)
 
     def __str__(self):
         return self.title

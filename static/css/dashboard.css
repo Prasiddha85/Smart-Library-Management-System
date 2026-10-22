@@ -219,22 +219,149 @@
 
 /* ---------- Sample Book Cards ---------- */
 
+
+.discover-book-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.discover-book-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* Clickable book cards without blue link styling */
+.discover-book-link,
+.discover-book-link:link,
+.discover-book-link:visited,
+.discover-book-link:hover,
+.discover-book-link:active {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none !important;
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* Remove underlines from all text inside book links */
+.discover-book-link *,
+.discover-book-link:hover *,
+.discover-book-link:focus *,
+.discover-book-link:active * {
+    text-decoration: none !important;
+    color: inherit;
+}
+
+/* Book card appearance */
 .discover-book-card {
     height: 100%;
     overflow: hidden;
-    border: 1px solid #E1DCD2;
-    border-radius: 6px;
-    background-color: #FFFFFF;
-    box-shadow: 0 5px 18px rgba(16, 17, 17, 0.035);
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
+    cursor: pointer;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
-.discover-book-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 30px rgba(16, 17, 17, 0.09);
+/* Real cover images */
+.sample-book-cover {
+    position: relative;
+    height: 350px;
+    padding: 0;
+    overflow: hidden;
+    background: #f4f0e8;
 }
+
+.sample-book-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Card hover effect */
+.discover-book-link:hover .discover-book-card {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Visible keyboard focus */
+.discover-book-link:focus-visible {
+    outline: 2px solid #c9a44c;
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+/* Responsive cover height */
+@media (max-width: 767px) {
+    .sample-book-cover {
+        height: 260px;
+    }
+}
+
+@media (max-width: 420px) {
+    .sample-book-cover {
+        height: 210px;
+    }
+}
+
+
+/* Remove default link styling */
+.discover-book-link,
+.discover-book-link:link,
+.discover-book-link:visited,
+.discover-book-link:hover,
+.discover-book-link:active {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* Keep cards clean */
+.discover-book-card {
+    height: 100%;
+    cursor: pointer;
+    border: 1px solid #e8e4dc;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Hover effect */
+.discover-book-link:hover .discover-book-card {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Keyboard accessibility */
+.discover-book-link:focus-visible {
+    outline: 2px solid #c9a44c;
+    outline-offset: 3px;
+    border-radius: 10px;
+}
+
+
+.discover-book-link:focus-visible {
+    outline: 3px solid #c9a44c;
+    outline-offset: 5px;
+    border-radius: 12px;
+}
+
+.discover-book-card {
+    height: 100%;
+    cursor: pointer;
+}
+
+.discover-book-link:hover .discover-book-card {
+    transform: translateY(-5px);
+}
+
 
 
 /* ---------- Decorative Book Covers ---------- */

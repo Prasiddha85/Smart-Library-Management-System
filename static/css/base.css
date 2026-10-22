@@ -24,6 +24,7 @@ body {
     color: var(--slms-charcoal);
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.6;
+    padding-top: 75px;
 }
 
 h1,
@@ -41,11 +42,22 @@ h4,
 
 /* Navbar */
 
+/* Keep the main navigation visible while scrolling */
+
+/* Fixed Navbar */
 .slms-navbar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1050;
+
     background-color: var(--slms-emerald);
     padding: 14px 0;
     border-bottom: 3px solid var(--slms-gold);
 }
+
 
 .slms-brand {
     display: flex;

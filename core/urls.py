@@ -16,7 +16,8 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-
+from django.conf import settings
+from django.conf.urls.static import static
 from apps.home.views import dashboard
 
 urlpatterns = [
@@ -26,4 +27,10 @@ urlpatterns = [
     path('api/circulation/',include('apps.circulation.api.urls')),
     #frontend urls
     path('smart-library/', include('apps.home.urls')),
+    path('smart-library/books/', include('apps.books.urls')),
 ]
+if settings.DEBUG:
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )

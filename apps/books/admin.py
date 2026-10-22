@@ -27,7 +27,6 @@ class BookAdmin(admin.ModelAdmin):
         'id',
         'title',
         'isbn',
-        'category',
         'publisher',
         'publication_year',
         'price',
@@ -35,6 +34,27 @@ class BookAdmin(admin.ModelAdmin):
         'available_copies',
     )
 
-    list_filter = ('category', 'publisher', 'publication_year', 'language')
+    list_filter = (
+        'category',
+        'publisher',
+        'publication_year',
+        'language',
+    )
+
     search_fields = ('title', 'isbn', 'authors__name')
-    filter_horizontal = ('authors',)
+    filter_horizontal = ('authors', 'category')
+
+    fields = (
+        'title',
+        'isbn',
+        'authors',
+        'category',
+        'publisher',
+        'publication_year',
+        'description',
+        'cover_image',
+        'language',
+        'price',
+        'total_copies',
+        'available_copies',
+    )

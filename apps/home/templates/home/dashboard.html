@@ -1,3 +1,4 @@
+
 {% extends 'home/base.html' %}
 {% load static %}
 
@@ -111,80 +112,90 @@
 
     <div class="row g-4">
 
-        <!-- Sample Book 1 -->
+        <!-- The Alchemist -->
         <div class="col-6 col-md-4 col-lg-3">
-            <article class="discover-book-card">
-                <div class="sample-book-cover cover-emerald">
-                    <span class="book-genre">FICTION</span>
-                    <span class="book-decoration" aria-hidden="true">✦</span>
-                    <h3>The Alchemist</h3>
-                    <p>Paulo Coelho</p>
-                </div>
+            <a href="{% url 'books' %}" class="discover-book-link"
+               aria-label="Browse the Book Catalogue">
 
-                <div class="discover-book-info">
-                    <h4>The Alchemist</h4>
-                    <p>Paulo Coelho</p>
-                </div>
-            </article>
+                <article class="discover-book-card">
+                    <div class="sample-book-cover">
+                        <img src="{% static 'images/the_alchemist.jpg' %}"
+                             alt="The Alchemist book cover"
+                             loading="lazy">
+                    </div>
+
+                    <div class="discover-book-info">
+                        <h4>The Alchemist</h4>
+                        <p>Paulo Coelho</p>
+                    </div>
+                </article>
+            </a>
         </div>
 
-        <!-- Sample Book 2 -->
+        <!-- Atomic Habits -->
         <div class="col-6 col-md-4 col-lg-3">
-            <article class="discover-book-card">
-                <div class="sample-book-cover cover-burgundy">
-                    <span class="book-genre">SELF-HELP</span>
-                    <span class="book-decoration" aria-hidden="true">✧</span>
-                    <h3>Atomic Habits</h3>
-                    <p>James Clear</p>
-                </div>
+            <a href="{% url 'books' %}" class="discover-book-link"
+               aria-label="Browse the Book Catalogue">
 
-                <div class="discover-book-info">
-                    <h4>Atomic Habits</h4>
-                    <p>James Clear</p>
-                </div>
-            </article>
+                <article class="discover-book-card">
+                    <div class="sample-book-cover">
+                        <img src="{% static 'images/atomic_habits.jpg' %}"
+                             alt="Atomic Habits book cover"
+                             loading="lazy">
+                    </div>
+
+                    <div class="discover-book-info">
+                        <h4>Atomic Habits</h4>
+                        <p>James Clear</p>
+                    </div>
+                </article>
+            </a>
         </div>
 
-        <!-- Sample Book 3 -->
+        <!-- 1984 -->
         <div class="col-6 col-md-4 col-lg-3">
-            <article class="discover-book-card">
-                <div class="sample-book-cover cover-gold">
-                    <span class="book-genre">CLASSIC</span>
-                    <span class="book-decoration" aria-hidden="true">✦</span>
-                    <h3>1984</h3>
-                    <p>George Orwell</p>
-                </div>
+            <a href="{% url 'books' %}" class="discover-book-link"
+               aria-label="Browse the Book Catalogue">
 
-                <div class="discover-book-info">
-                    <h4>1984</h4>
-                    <p>George Orwell</p>
-                </div>
-            </article>
+                <article class="discover-book-card">
+                    <div class="sample-book-cover">
+                        <img src="{% static 'images/1984.jpg' %}"
+                             alt="1984 book cover"
+                             loading="lazy">
+                    </div>
+
+                    <div class="discover-book-info">
+                        <h4>1984</h4>
+                        <p>George Orwell</p>
+                    </div>
+                </article>
+            </a>
         </div>
 
-        <!-- Sample Book 4 -->
+        <!-- The Hobbit -->
         <div class="col-6 col-md-4 col-lg-3">
-            <article class="discover-book-card">
-                <div class="sample-book-cover cover-charcoal">
-                    <span class="book-genre">FANTASY</span>
-                    <span class="book-decoration" aria-hidden="true">✧</span>
-                    <h3>The Hobbit</h3>
-                    <p>J. R. R. Tolkien</p>
-                </div>
+            <a href="{% url 'books' %}" class="discover-book-link"
+               aria-label="Browse the Book Catalogue">
 
-                <div class="discover-book-info">
-                    <h4>The Hobbit</h4>
-                    <p>J. R. R. Tolkien</p>
-                </div>
-            </article>
+                <article class="discover-book-card">
+                    <div class="sample-book-cover">
+                        <img src="{% static 'images/the_hobbit.jpg' %}"
+                             alt="The Hobbit book cover"
+                             loading="lazy">
+                    </div>
+
+                    <div class="discover-book-info">
+                        <h4>The Hobbit</h4>
+                        <p>J. R. R. Tolkien</p>
+                    </div>
+                </article>
+            </a>
         </div>
 
     </div>
 
-    <p class="sample-books-note">
-        Sample books for demonstration. Actual book records will be connected later.
-    </p>
-
 </section>
+
+
 
 {% endblock %}
