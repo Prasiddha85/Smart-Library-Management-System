@@ -1,0 +1,268 @@
+
+/* ========================================
+   SMART LIBRARY - FOOTER
+   Color Palette:
+   Cream:    #E6E2DA
+   Charcoal: #101111
+   Emerald:  #154230
+   Gold:     #A6824A
+   Light Gold: #E6C995
+======================================== */
+
+/* Main Footer */
+.slms-footer {
+    position: relative;
+    margin-top: 55px;
+    padding-top: 5px;
+    background-color: #101111;
+    color: #E6E2DA;
+    border-top: 4px solid #154230;
+    font-family: inherit;
+}
+
+/* Decorative separator above the footer */
+.slms-footer::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        to right,
+        #154230 0%,
+        #154230 45%,
+        #A6824A 50%,
+        #154230 55%,
+        #154230 100%
+    );
+}
+
+/* Footer Brand */
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #E6C995;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.footer-brand i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background-color: #154230;
+    color: #E6C995;
+    font-size: 22px;
+}
+
+/* Section Headings */
+.footer-heading {
+    position: relative;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    color: #E6C995;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.footer-heading::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 42px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #A6824A;
+}
+
+/* Footer Text */
+.footer-description {
+    max-width: 360px;
+    margin-bottom: 22px;
+    color: #D4CEC3;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.footer-note {
+    margin-bottom: 20px;
+    color: #D4CEC3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Contact Details */
+.footer-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: #E6E2DA;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.footer-detail i {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #E6C995;
+    font-size: 16px;
+}
+
+/* Footer Links */
+.footer-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    margin-bottom: 16px;
+    color: #D4CEC3;
+    font-size: 14px;
+    text-decoration: none;
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.footer-link i {
+    width: 18px;
+    color: #A6824A;
+    font-size: 15px;
+    transition: color 0.25s ease;
+}
+
+.footer-link:hover {
+    color: #E6C995;
+    transform: translateX(4px);
+}
+
+.footer-link:hover i {
+    color: #E6C995;
+}
+
+/* Google Maps Section */
+.footer-map-section {
+    margin-top: 45px;
+}
+
+.footer-map {
+    overflow: hidden;
+    border: 1px solid #514D46;
+    border-radius: 12px;
+    background-color: #1B201D;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.footer-map:hover {
+    border-color: #A6824A;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+
+.footer-map iframe {
+    display: block;
+    width: 100%;
+    height: 260px;
+    border: 0;
+}
+
+.footer-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border: 1px solid #A6824A;
+    border-radius: 7px;
+    background-color: transparent;
+    color: #E6C995;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.footer-map-link:hover {
+    border-color: #E6C995;
+    background-color: #154230;
+    color: #FFFFFF;
+}
+
+/* Divider Above Copyright */
+.footer-divider {
+    height: 1px;
+    margin: 38px 0 22px;
+    border: 0;
+    background-color: #514D46;
+    opacity: 0.8;
+}
+
+/* Copyright Section */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 5px;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #A8A196;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+@media (max-width: 767px) {
+    .slms-footer {
+        margin-top: 35px;
+    }
+
+    .footer-brand {
+        font-size: 23px;
+    }
+
+    .footer-heading {
+        margin-bottom: 20px;
+    }
+
+    .footer-map-section {
+        margin-top: 30px;
+    }
+
+    .footer-map iframe {
+        height: 230px;
+    }
+
+    .footer-divider {
+        margin: 28px 0 18px;
+    }
+
+    .footer-bottom {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-link,
+    .footer-link i,
+    .footer-map,
+    .footer-map-link {
+        transition: none;
+    }
+}

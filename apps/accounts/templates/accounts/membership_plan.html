@@ -1,0 +1,233 @@
+
+{% extends 'home/member_base.html' %}
+{% load static %}
+
+{% block title %}Membership Plans | Smart Library{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/membership_plan.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= MEMBERSHIP HERO ================= -->
+<section class="membership-hero">
+    <div class="membership-hero-overlay"></div>
+
+    <div class="container membership-hero-container">
+        <div class="membership-hero-content">
+
+            <h1>
+                A Membership to
+                <span>Fuel Your Curiosity.</span>
+            </h1>
+
+            <p>
+                Great stories, fresh perspectives, and endless
+                possibilities begin with a book. Choose a membership
+                that makes your reading journey more rewarding.
+            </p>
+
+            <a href="#membership-plans" class="membership-hero-button">
+                Explore Memberships
+                <i class="bi bi-arrow-down-right"></i>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ================= MEMBERSHIP INTRODUCTION ================= -->
+<section class="membership-intro container">
+
+    <div class="membership-section-label">
+        MEMBERSHIP OPTIONS
+    </div>
+
+    <h2>Find Your Reading Plan</h2>
+
+    <p>
+        Simple plans for every kind of reader.
+        Choose the one that works for you.
+    </p>
+
+</section>
+
+
+<!-- ================= MEMBERSHIP PLANS ================= -->
+<section class="membership-plans-section" id="membership-plans">
+
+    <div class="container">
+
+        <div class="membership-grid">
+
+            <!-- READER PLAN -->
+            <article class="membership-card">
+
+                <div class="membership-card-top">
+                    <div class="membership-icon">
+                        <i class="bi bi-book"></i>
+                    </div>
+
+                    <span class="membership-plan-label">
+                        FOR BEGINNERS
+                    </span>
+                </div>
+
+                <h3>Reader</h3>
+
+                <p class="membership-description">
+                    A simple starting point for your reading journey.
+                </p>
+
+                <div class="membership-price">
+                    <span class="membership-currency">Rs.</span>
+                    <span class="membership-amount">50</span>
+                    <span class="membership-duration">/ month</span>
+                </div>
+
+                <div class="membership-card-divider"></div>
+
+                <h4>Plan highlights</h4>
+
+                <ul class="membership-features">
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Affordable monthly plan</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Explore the library collection</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Discover new reading interests</span>
+                    </li>
+                </ul>
+
+                <a href="#" class="membership-button membership-button-outline">
+                    Choose Reader
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </article>
+
+
+            <!-- BOOKWORM PLAN -->
+            <article class="membership-card membership-card-featured">
+
+                <div class="membership-popular-badge">
+                    <i class="bi bi-star-fill"></i>
+                    MOST POPULAR
+                </div>
+
+                <div class="membership-card-top">
+                    <div class="membership-icon">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                    </div>
+
+                    <span class="membership-plan-label">
+                        FOR BOOK LOVERS
+                    </span>
+                </div>
+
+                <h3>Bookworm</h3>
+
+                <p class="membership-description">
+                    For readers who always have another book in mind.
+                </p>
+
+                <div class="membership-price">
+                    <span class="membership-currency">Rs.</span>
+                    <span class="membership-amount">100</span>
+                    <span class="membership-duration">/ month</span>
+                </div>
+
+                <div class="membership-card-divider"></div>
+
+                <h4>Plan highlights</h4>
+
+                <ul class="membership-features">
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Everything in Reader</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>A richer reading experience</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Explore more books and genres</span>
+                    </li>
+                </ul>
+
+                <a href="#" class="membership-button membership-button-primary">
+                    Choose Bookworm
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </article>
+
+
+            <!-- ELITE READER PLAN -->
+            <article class="membership-card">
+
+                <div class="membership-card-top">
+                    <div class="membership-icon">
+                        <i class="bi bi-gem"></i>
+                    </div>
+
+                    <span class="membership-plan-label">
+                        FOR AVID READERS
+                    </span>
+                </div>
+
+                <h3>Elite Reader</h3>
+
+                <p class="membership-description">
+                    A premium-inspired option for passionate readers.
+                </p>
+
+                <div class="membership-price">
+                    <span class="membership-currency">Rs.</span>
+                    <span class="membership-amount">250</span>
+                    <span class="membership-duration">/ month</span>
+                </div>
+
+                <div class="membership-card-divider"></div>
+
+                <h4>Plan highlights</h4>
+
+                <ul class="membership-features">
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Everything in Bookworm</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Designed for dedicated readers</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Make reading a regular habit</span>
+                    </li>
+                </ul>
+
+                <a href="#" class="membership-button membership-button-outline">
+                    Choose Elite Reader
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+{% endblock %}

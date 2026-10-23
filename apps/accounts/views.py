@@ -1,7 +1,7 @@
 
 from django.contrib.auth.models import User
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.views.generic import ListView, CreateView, UpdateView, TemplateView, DeleteView
 
 from apps.accounts.models import UserProfile, Role
 from apps.accounts.forms import MemberForm, MemberUpdateForm
@@ -42,3 +42,7 @@ class MemberDeleteView(DeleteView):
     model = User
     template_name = 'accounts/delete.html'
     success_url = reverse_lazy('member-list')
+
+
+class MembershipPlansView(TemplateView):
+    template_name = 'accounts/membership_plan.html'

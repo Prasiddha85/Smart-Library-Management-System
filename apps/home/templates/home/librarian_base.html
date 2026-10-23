@@ -4,6 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
 
     <title>{% block title %}Smart Library Management System{% endblock %}</title>
 
@@ -29,7 +37,7 @@
 
             <!-- Brand -->
             <a class="navbar-brand slms-brand"
-               href="{% url 'librarian-dashboard' %}">
+               href="{% url 'dashboard' %}">
                 <span class="brand-icon">SL</span>
                 <span class="brand-name">Smart Library</span>
             </a>
@@ -97,5 +105,6 @@
 
     {% block extra_js %}{% endblock %}
 
+    {% include 'home/footer.html' %}
 </body>
 </html>
