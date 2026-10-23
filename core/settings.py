@@ -84,6 +84,11 @@ REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
+
+LOGIN_URL = "/smart-library/accounts/login/"
+LOGIN_REDIRECT_URL = "/smart-library/dashboard"
+LOGOUT_REDIRECT_URL = "/smart-library/accounts/login/"
+
 WSGI_APPLICATION = 'core.wsgi.application'
 
 

@@ -1,0 +1,141 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #F8F6F1;
+    color: #101111;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: #FFFFFF;
+    border: 1px solid #D4CEC3;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(16, 17, 17, 0.08);
+}
+
+.login-header {
+    background: #154230;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 35px 20px 30px;
+}
+
+.library-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #E6C995;
+    border-radius: 12px;
+    color: #E6C995;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.login-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    color: #E6C995;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.login-body {
+    padding: 32px;
+}
+
+.login-body h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #756A57;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #101111;
+}
+
+.form-control {
+    min-height: 47px;
+    border: 1px solid #D4CEC3;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #154230;
+    box-shadow: 0 0 0 3px rgba(21, 66, 48, 0.12);
+}
+
+.login-button {
+    width: 100%;
+    min-height: 48px;
+    background: #154230;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.login-button:hover {
+    background: #103324;
+}
+
+.login-footer {
+    text-align: center;
+    color: #756A57;
+    font-size: 12px;
+    margin: 24px 0 0;
+}
+
+.copyright {
+    margin-top: 22px;
+    color: #756A57;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .login-body {
+        padding: 25px 22px;
+    }
+
+    .login-header h1 {
+        font-size: 19px;
+    }
+}

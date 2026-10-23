@@ -1,0 +1,54 @@
+
+{% extends "home/librarian_base.html" %}
+
+{% block content %}
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Book Reservations</h2>
+            <p class="text-muted">Manage member reservations.</p>
+        </div>
+
+        <a href="{% url 'reservation-create' %}" class="btn btn-success">
+            Add Reservation
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Book</th>
+                    <th>Reserved At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for reservation in reservations %}
+                <tr>
+                    <td>{{ reservation.member.username }}</td>
+                    <td>{{ reservation.book.title }}</td>
+                    <td>{{ reservation.reserved_at|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <a href="{% url 'reservation-delete' reservation.pk %}"
+                           class="btn btn-sm btn-danger">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-4">
+                        No reservations found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

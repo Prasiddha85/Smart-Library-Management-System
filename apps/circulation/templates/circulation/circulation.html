@@ -1,0 +1,80 @@
+
+{% extends "home/librarian_base.html" %}
+
+{% block content %}
+<div class="container py-4">
+
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Circulation Management</h2>
+
+        <div class="d-flex gap-2">
+            <a href="{% url 'circulation-create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i>
+                Issue Book
+            </a>
+
+            <a href="{% url 'reservation-list' %}" class="btn btn-success">
+                <i class="bi bi-bookmark-check"></i>
+                Reservations
+            </a>
+        </div>
+    </div>
+
+
+    
+
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Book</th>
+                    <th>Issued At</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for circulation in circulations %}
+                <tr>
+                    <td>{{ circulation.member.username }}</td>
+                    <td>{{ circulation.book.title }}</td>
+                    <td>{{ circulation.issued_at|date:"Y-m-d" }}</td>
+                    <td>{{ circulation.due_date|date:"Y-m-d" }}</td>
+                    <td>{{ circulation.get_status_display }}</td>
+
+                    <td>
+                        {% if circulation.status == "ISSUED" %}
+                        <form method="post"
+                              action="{% url 'circulation-return' circulation.pk %}"
+                              class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-success">
+                                Return
+                            </button>
+                        </form>
+                        {% endif %}
+
+                        <a href="{% url 'circulation-delete' circulation.pk %}"
+                           class="btn btn-sm btn-danger">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        No circulation records found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}
