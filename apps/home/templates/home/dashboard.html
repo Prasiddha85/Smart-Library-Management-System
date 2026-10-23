@@ -1,4 +1,3 @@
-
 {% extends 'home/member_base.html' %}
 {% load static %}
 
@@ -116,7 +115,6 @@
         <div class="col-6 col-md-4 col-lg-3">
             <a href="{% url 'books' %}" class="discover-book-link"
                aria-label="Browse the Book Catalogue">
-
                 <article class="discover-book-card">
                     <div class="sample-book-cover">
                         <img src="{% static 'images/the_alchemist.jpg' %}"
@@ -136,7 +134,6 @@
         <div class="col-6 col-md-4 col-lg-3">
             <a href="{% url 'books' %}" class="discover-book-link"
                aria-label="Browse the Book Catalogue">
-
                 <article class="discover-book-card">
                     <div class="sample-book-cover">
                         <img src="{% static 'images/atomic_habits.jpg' %}"
@@ -156,7 +153,6 @@
         <div class="col-6 col-md-4 col-lg-3">
             <a href="{% url 'books' %}" class="discover-book-link"
                aria-label="Browse the Book Catalogue">
-
                 <article class="discover-book-card">
                     <div class="sample-book-cover">
                         <img src="{% static 'images/1984.jpg' %}"
@@ -176,7 +172,6 @@
         <div class="col-6 col-md-4 col-lg-3">
             <a href="{% url 'books' %}" class="discover-book-link"
                aria-label="Browse the Book Catalogue">
-
                 <article class="discover-book-card">
                     <div class="sample-book-cover">
                         <img src="{% static 'images/the_hobbit.jpg' %}"
@@ -193,9 +188,40 @@
         </div>
 
     </div>
-
 </section>
 
 
+<!-- Membership Spotlight -->
+<section class="membership-spotlight">
+    <div class="membership-spotlight-content">
+
+        <p class="membership-spotlight-label">
+            BECOME A PART OF OUR COMMUNITY
+        </p>
+
+        <h2>Love Books? Help Us Grow.</h2>
+
+        <p class="membership-spotlight-description">
+            Your support helps us grow our collection, bring more
+            stories to our shelves, and build a community where
+            everyone can discover the joy of reading.
+        </p>
+
+        <a href="{% url 'membership-plans' %}"
+           class="membership-spotlight-btn">
+            Explore Membership
+            <span aria-hidden="true">→</span>
+        </a>
+
+    </div>
+
+    <div class="membership-spotlight-decoration"
+         aria-hidden="true">
+        <span class="membership-book book-one">BOOKS</span>
+        <span class="membership-book book-two">READ</span>
+        <span class="membership-book book-three">GROW</span>
+        <div class="membership-decoration-circle"></div>
+    </div>
+</section>
 
 {% endblock %}

@@ -4,12 +4,23 @@
    Theme: Emerald, Cream, Charcoal & Gold
 ========================================= */
 
+:root {
+    --slms-cream: #E6E2DA;
+    --slms-charcoal: #101111;
+    --slms-emerald: #154230;
+    --slms-burgundy: #5D1E21;
+    --slms-gold: #A6824A;
+    --slms-light-gold: #E6C995;
+    --slms-white: #FFFFFF;
+    --slms-border: #D4CEC3;
+    --slms-muted: #514D46;
+    --slms-soft-bg: #F8F6F1;
+}
 
-/* ---------- Shared Section Styles ---------- */
-
+/* Shared section styles */
 .section-eyebrow {
     margin-bottom: 10px;
-    color: #A6824A;
+    color: var(--slms-gold);
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -22,7 +33,7 @@
 .section-heading h2,
 .discover-books-heading h2 {
     margin-bottom: 10px;
-    color: #101111;
+    color: var(--slms-charcoal);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(1.8rem, 3vw, 2.5rem);
     font-weight: 700;
@@ -31,13 +42,11 @@
 .section-heading > p:last-child,
 .discover-books-heading > div > p:last-child {
     margin-bottom: 0;
-    color: #514D46;
+    color: var(--slms-muted);
     line-height: 1.7;
 }
 
-
-/* ---------- Welcome Banner ---------- */
-
+/* Welcome banner */
 .member-welcome {
     position: relative;
     display: flex;
@@ -45,7 +54,6 @@
     align-items: center;
     overflow: hidden;
     padding: 65px 8%;
-
     background:
         linear-gradient(
             90deg,
@@ -54,7 +62,7 @@
             rgba(16, 17, 17, 0.20) 100%
         ),
         url("../images/library-hero.jpg") center 48% / cover no-repeat,
-        #154230;
+        var(--slms-emerald);
 }
 
 .hero-content {
@@ -65,7 +73,7 @@
 
 .welcome-label {
     margin-bottom: 18px;
-    color: #E6C995;
+    color: var(--slms-light-gold);
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 2.5px;
@@ -73,7 +81,7 @@
 
 .hero-content h1 {
     margin-bottom: 20px;
-    color: #FFFFFF;
+    color: var(--slms-white);
     font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(2.4rem, 5vw, 4rem);
     font-weight: 700;
@@ -93,47 +101,52 @@
     align-items: center;
     gap: 12px;
     padding: 13px 23px;
-    border: 1px solid #154230;
+    border: 1px solid var(--slms-emerald);
     border-radius: 4px;
-    background-color: #154230;
-    color: #FFFFFF;
+    background-color: var(--slms-emerald);
+    color: var(--slms-white);
     font-weight: 600;
-    transition:
-        background-color 0.2s ease,
-        transform 0.2s ease;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
 }
 
 .slms-primary-btn:hover {
     transform: translateY(-2px);
-    border-color: #A6824A;
-    background-color: #A6824A;
-    color: #101111;
+    border-color: var(--slms-light-gold);
+    background-color: var(--slms-light-gold);
+    color: var(--slms-charcoal);
 }
 
+.slms-primary-btn:focus-visible,
+.membership-spotlight-btn:focus-visible,
+.member-card a:focus-visible,
+.view-more-link:focus-visible {
+    outline: 3px solid var(--slms-light-gold);
+    outline-offset: 4px;
+}
 
-/* ---------- Manage Your Library ---------- */
-
+/* Manage your library */
 .member-dashboard-section {
     padding: 64px 5%;
-    background-color: #FFFFFF;
+    background-color: var(--slms-white);
 }
 
 .member-card {
     height: 100%;
     padding: 30px 25px;
     border: 1px solid #E1DCD2;
-    border-top: 3px solid #154230;
+    border-top: 3px solid var(--slms-emerald);
     border-radius: 5px;
-    background-color: #FFFFFF;
-    transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        border-color 0.2s ease;
+    background-color: var(--slms-white);
+    transition: transform 0.2s ease, box-shadow 0.2s ease,
+                border-color 0.2s ease;
 }
 
 .member-card:hover {
     transform: translateY(-4px);
-    border-top-color: #A6824A;
+    border-top-color: var(--slms-gold);
     box-shadow: 0 10px 25px rgba(16, 17, 17, 0.07);
 }
 
@@ -145,13 +158,13 @@
     justify-content: center;
     margin-bottom: 22px;
     border-radius: 5px;
-    background-color: #E6E2DA;
+    background-color: var(--slms-cream);
     font-size: 1.6rem;
 }
 
 .member-card h3 {
     margin-bottom: 12px;
-    color: #101111;
+    color: var(--slms-charcoal);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.2rem;
     font-weight: 700;
@@ -165,7 +178,7 @@
 }
 
 .member-card a {
-    color: #154230;
+    color: var(--slms-emerald);
     font-size: 0.88rem;
     font-weight: 700;
     text-decoration: none;
@@ -173,15 +186,13 @@
 }
 
 .member-card a:hover {
-    color: #A6824A;
+    color: var(--slms-gold);
 }
 
-
-/* ---------- Discover Books Section ---------- */
-
+/* Discover books */
 .discover-books-section {
     padding: 64px 5%;
-    background-color: #F8F6F1;
+    background-color: var(--slms-soft-bg);
 }
 
 .discover-books-heading {
@@ -202,263 +213,72 @@
     align-items: center;
     gap: 8px;
     padding-bottom: 5px;
-    color: #154230;
+    color: var(--slms-emerald);
     font-size: 0.92rem;
     font-weight: 700;
     text-decoration: none;
-    transition:
-        color 0.2s ease,
-        gap 0.2s ease;
+    transition: color 0.2s ease, gap 0.2s ease;
 }
 
 .view-more-link:hover {
     gap: 12px;
-    color: #A6824A;
+    color: var(--slms-gold);
 }
 
-
-/* ---------- Sample Book Cards ---------- */
-
-
-.discover-book-link {
-    display: block;
-    height: 100%;
-    color: inherit;
-    text-decoration: none;
-}
-
-.discover-book-link:hover {
-    color: inherit;
-    text-decoration: none;
-}
-
-
-/* Clickable book cards without blue link styling */
+/* Sample book cards */
 .discover-book-link,
 .discover-book-link:link,
-.discover-book-link:visited,
-.discover-book-link:hover,
-.discover-book-link:active {
+.discover-book-link:visited {
     display: block;
     height: 100%;
     color: inherit;
-    text-decoration: none !important;
-    outline: none;
-    border: none;
-    box-shadow: none;
+    text-decoration: none;
 }
 
-/* Remove underlines from all text inside book links */
-.discover-book-link *,
-.discover-book-link:hover *,
-.discover-book-link:focus *,
-.discover-book-link:active * {
-    text-decoration: none !important;
+.discover-book-link:hover,
+.discover-book-link:active {
     color: inherit;
+    text-decoration: none;
 }
 
-/* Book card appearance */
 .discover-book-card {
     height: 100%;
     overflow: hidden;
+    border: 1px solid #E8E4DC;
+    background-color: var(--slms-white);
     cursor: pointer;
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Real cover images */
-.sample-book-cover {
-    position: relative;
-    height: 350px;
-    padding: 0;
-    overflow: hidden;
-    background: #f4f0e8;
-}
-
-.sample-book-cover img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-/* Card hover effect */
 .discover-book-link:hover .discover-book-card {
     transform: translateY(-5px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
-/* Visible keyboard focus */
 .discover-book-link:focus-visible {
-    outline: 2px solid #c9a44c;
-    outline-offset: 3px;
-    border-radius: 10px;
+    border-radius: 4px;
+    outline: 3px solid var(--slms-gold);
+    outline-offset: 4px;
 }
-
-/* Responsive cover height */
-@media (max-width: 767px) {
-    .sample-book-cover {
-        height: 260px;
-    }
-}
-
-@media (max-width: 420px) {
-    .sample-book-cover {
-        height: 210px;
-    }
-}
-
-
-/* Remove default link styling */
-.discover-book-link,
-.discover-book-link:link,
-.discover-book-link:visited,
-.discover-book-link:hover,
-.discover-book-link:active {
-    display: block;
-    height: 100%;
-    color: inherit;
-    text-decoration: none;
-    outline: none;
-    border: none;
-    box-shadow: none;
-}
-
-/* Keep cards clean */
-.discover-book-card {
-    height: 100%;
-    cursor: pointer;
-    border: 1px solid #e8e4dc;
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease;
-}
-
-/* Hover effect */
-.discover-book-link:hover .discover-book-card {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-}
-
-/* Keyboard accessibility */
-.discover-book-link:focus-visible {
-    outline: 2px solid #c9a44c;
-    outline-offset: 3px;
-    border-radius: 10px;
-}
-
-
-.discover-book-link:focus-visible {
-    outline: 3px solid #c9a44c;
-    outline-offset: 5px;
-    border-radius: 12px;
-}
-
-.discover-book-card {
-    height: 100%;
-    cursor: pointer;
-}
-
-.discover-book-link:hover .discover-book-card {
-    transform: translateY(-5px);
-}
-
-
-
-/* ---------- Decorative Book Covers ---------- */
 
 .sample-book-cover {
     position: relative;
     display: flex;
     min-height: 260px;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    padding: 35px 18px;
-    border-bottom: 4px solid #A6824A;
-    text-align: center;
+    padding: 0;
+    border-bottom: 4px solid var(--slms-gold);
+    background-color: #F4F0E8;
 }
 
-.sample-book-cover::before {
-    position: absolute;
-    inset: 12px;
-    border: 1px solid rgba(230, 201, 149, 0.48);
-    content: "";
-    pointer-events: none;
+.sample-book-cover img {
+    display: block;
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
 }
-
-.cover-emerald {
-    background:
-        radial-gradient(
-            circle at 50% 40%,
-            rgba(166, 130, 74, 0.22),
-            transparent 58%
-        ),
-        #154230;
-}
-
-.cover-burgundy {
-    background:
-        radial-gradient(
-            circle at 50% 40%,
-            rgba(230, 201, 149, 0.18),
-            transparent 58%
-        ),
-        #5D1E21;
-}
-
-.cover-gold {
-    background:
-        radial-gradient(
-            circle at 50% 40%,
-            rgba(255, 255, 255, 0.18),
-            transparent 58%
-        ),
-        #75603D;
-}
-
-.cover-charcoal {
-    background:
-        radial-gradient(
-            circle at 50% 40%,
-            rgba(166, 130, 74, 0.20),
-            transparent 58%
-        ),
-        #101111;
-}
-
-.book-genre {
-    position: absolute;
-    top: 29px;
-    color: #E6C995;
-    font-size: 0.58rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.book-decoration {
-    margin-bottom: 8px;
-    color: #E6C995;
-    font-size: 2rem;
-}
-
-.sample-book-cover h3 {
-    margin-bottom: 12px;
-    color: #FFFFFF;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(1.25rem, 2vw, 1.8rem);
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-.sample-book-cover > p {
-    margin-bottom: 0;
-    color: #E6C995;
-    font-size: 0.8rem;
-}
-
-
-/* ---------- Book Information ---------- */
 
 .discover-book-info {
     padding: 20px;
@@ -466,7 +286,7 @@
 
 .discover-book-info h4 {
     margin-bottom: 7px;
-    color: #101111;
+    color: var(--slms-charcoal);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.05rem;
     font-weight: 700;
@@ -486,20 +306,167 @@
     font-style: italic;
 }
 
+/* Membership spotlight */
+.membership-spotlight {
+    position: relative;
+    display: flex;
+    min-height: 300px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    overflow: hidden;
+    margin: 64px 5%;
+    padding: 52px 6%;
+    border: 1px solid rgba(230, 201, 149, 0.35);
+    border-radius: 8px;
+    background:
+        radial-gradient(
+            circle at 85% 50%,
+            rgba(166, 130, 74, 0.22),
+            transparent 34%
+        ),
+        linear-gradient(115deg, var(--slms-charcoal), #173D2E);
+    box-shadow: 0 14px 35px rgba(16, 17, 17, 0.09);
+}
 
-/* ---------- Responsive Design ---------- */
+.membership-spotlight-content {
+    position: relative;
+    z-index: 2;
+    max-width: 660px;
+}
 
+.membership-spotlight-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+    color: var(--slms-light-gold);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.membership-spotlight-label span {
+    font-size: 1rem;
+}
+
+.membership-spotlight h2 {
+    margin-bottom: 16px;
+    color: var(--slms-white);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.membership-spotlight-description {
+    max-width: 590px;
+    margin-bottom: 26px;
+    color: var(--slms-cream);
+    font-size: 0.98rem;
+    line-height: 1.8;
+}
+
+.membership-spotlight-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 22px;
+    border: 2px solid var(--slms-light-gold);
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--slms-light-gold);
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease,
+                color 0.2s ease, border-color 0.2s ease;
+}
+
+.membership-spotlight-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--slms-light-gold);
+    background-color: var(--slms-light-gold);
+    color: var(--slms-charcoal);
+}
+
+.membership-spotlight-decoration {
+    position: relative;
+    display: flex;
+    min-width: 230px;
+    min-height: 190px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.membership-decoration-circle {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border: 1px solid rgba(230, 201, 149, 0.35);
+    border-radius: 50%;
+    box-shadow: 0 0 0 18px rgba(230, 201, 149, 0.04),
+                0 0 0 36px rgba(230, 201, 149, 0.03);
+}
+
+.membership-book {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 58px;
+    height: 142px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(230, 201, 149, 0.8);
+    border-radius: 3px 6px 6px 3px;
+    color: var(--slms-light-gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    writing-mode: vertical-rl;
+    box-shadow: 5px 7px 12px rgba(0, 0, 0, 0.18);
+}
+
+.membership-book.book-one {
+    transform: rotate(-10deg) translateY(8px);
+    background-color: var(--slms-emerald);
+}
+
+.membership-book.book-two {
+    height: 165px;
+    transform: translateY(-5px);
+    background-color: var(--slms-burgundy);
+}
+
+.membership-book.book-three {
+    transform: rotate(10deg) translateY(8px);
+    background-color: #75603D;
+}
+
+/* Responsive design */
 @media (max-width: 991px) {
     .member-welcome {
         min-height: 350px;
         padding: 55px 6%;
     }
 
-    .sample-book-cover {
-        min-height: 230px;
+    .sample-book-cover img {
+        height: 300px;
+    }
+
+    .membership-spotlight {
+        gap: 20px;
+        padding: 42px 5%;
+    }
+
+    .membership-spotlight-decoration {
+        min-width: 190px;
+        transform: scale(0.9);
     }
 }
-
 
 @media (max-width: 767px) {
     .member-dashboard-section,
@@ -529,34 +496,91 @@
 
     .sample-book-cover {
         min-height: 220px;
-        padding: 28px 12px;
+    }
+
+    .sample-book-cover img {
+        height: 260px;
     }
 
     .discover-book-info {
         padding: 16px;
     }
-}
 
+    .membership-spotlight {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        margin: 42px 5%;
+        padding: 38px 7%;
+    }
+
+    .membership-spotlight-content {
+        max-width: 100%;
+    }
+
+    .membership-spotlight-decoration {
+        align-self: center;
+        min-height: 150px;
+        margin-top: 4px;
+        transform: scale(0.8);
+        transform-origin: top center;
+    }
+
+    .membership-decoration-circle {
+        width: 180px;
+        height: 180px;
+    }
+}
 
 @media (max-width: 420px) {
     .hero-content h1 {
         font-size: 2rem;
     }
 
-    .sample-book-cover {
-        min-height: 190px;
-    }
-
-    .book-genre {
-        top: 24px;
-        font-size: 0.5rem;
-    }
-
-    .sample-book-cover h3 {
-        font-size: 1.15rem;
+    .sample-book-cover img {
+        height: 210px;
     }
 
     .discover-book-info h4 {
         font-size: 0.95rem;
+    }
+
+    .membership-spotlight {
+        padding: 32px 6%;
+    }
+
+    .membership-spotlight-label {
+        font-size: 0.65rem;
+        letter-spacing: 1.2px;
+    }
+
+    .membership-spotlight h2 {
+        font-size: 1.9rem;
+    }
+
+    .membership-spotlight-description {
+        font-size: 0.9rem;
+    }
+
+    .membership-spotlight-btn {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slms-primary-btn,
+    .member-card,
+    .member-card a,
+    .view-more-link,
+    .discover-book-card,
+    .membership-spotlight-btn {
+        transition: none;
+    }
+
+    .slms-primary-btn:hover,
+    .member-card:hover,
+    .discover-book-link:hover .discover-book-card,
+    .membership-spotlight-btn:hover {
+        transform: none;
     }
 }
