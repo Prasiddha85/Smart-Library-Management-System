@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'apps.circulation',
     'apps.home',
     'apps.payments',
+    'apps.purchases',
      # Third-party apps
     'rest_framework',
     'drf_spectacular',
