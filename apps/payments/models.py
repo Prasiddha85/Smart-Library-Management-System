@@ -11,7 +11,7 @@ class PaymentStatus(models.TextChoices):
     REFUNDED = "Refunded", "Refunded"
 
 
-class PaymentLog(models.Model):
+class Payment(models.Model):
     transaction_id = models.CharField(max_length=100, blank=True)
     amount = models.PositiveIntegerField()
     currency = models.CharField(max_length=10, default="NPR")
@@ -23,7 +23,7 @@ class PaymentLog(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        db_table = "paymentlog"
+        db_table = "payment"
 
     def __str__(self):
         return f"Payment {self.id} - {self.status}"

@@ -25,6 +25,7 @@ urlpatterns = [
     path('api/accounts/', include('apps.accounts.api.urls')),
     path('api/books/', include('apps.books.api.urls')),
     path('api/circulation/',include('apps.circulation.api.urls')),
+    path('api/payments/', include('apps.payments.api.urls')),
     #frontend urls
     path('smart-library/', include('apps.home.urls')),
     path('smart-library/books/', include('apps.books.urls')),
