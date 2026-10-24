@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from apps.payments.models import Payment
+from apps.purchases.models import Purchase
 
 
 class PaymentSerializer(serializers.ModelSerializer):
@@ -17,3 +18,9 @@ class PaymentSerializer(serializers.ModelSerializer):
             "created_at",
         ]
         read_only_fields = fields
+
+class InitiatePaymentSerializer(serializers.Serializer):
+    purchase_id = serializers.PrimaryKeyRelatedField(
+        queryset=Purchase.objects.all(),
+        source="purchase",
+    )

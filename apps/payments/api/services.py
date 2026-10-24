@@ -1,3 +1,42 @@
-import requests
 
+import requests
 from django.conf import settings
+
+
+def create_khalti_url(
+    amount,
+    purchase_order_id,
+    purchase_order_name,
+    customer_name,
+    customer_email,
+    customer_phone,
+):
+    url = "https://dev.khalti.com/api/v2/epayment/initiate/"
+
+    payload = {
+        "return_url": "http://localhost:8000/api/payments/callback/",
+        "website_url": "http://localhost:8000/",
+        "amount": amount,
+        "purchase_order_id": purchase_order_id,
+        "purchase_order_name": purchase_order_name,
+        "customer_info": {
+            "name": customer_name,
+            "email": customer_email,
+            "phone": customer_phone,
+        },
+    }
+
+    headers = {
+        "Authorization": f"Key {settings.KHALTI_SECRET_KEY}",
+        "Content-Type": "application/json",
+    }
+
+    response = requests.post(
+        url,
+        json=payload,
+        headers=headers,
+        timeout=30,
+    )
+    response.raise_for_status()
+
+    return response.json()

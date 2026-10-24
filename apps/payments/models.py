@@ -12,6 +12,7 @@ class PaymentStatus(models.TextChoices):
 
 
 class Payment(models.Model):
+    purchase = models.ForeignKey("purchases.Purchase",on_delete=models.CASCADE,null=True,blank=True,)
     transaction_id = models.CharField(max_length=100, blank=True)
     amount = models.PositiveIntegerField()
     currency = models.CharField(max_length=10, default="NPR")
