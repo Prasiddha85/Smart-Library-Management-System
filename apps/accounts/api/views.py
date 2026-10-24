@@ -37,15 +37,3 @@ class RegisterView(GenericAPIView):
             serializer.errors,
             status=status.HTTP_400_BAD_REQUEST #If validation fails (e.g., the password was too short), it catches it and sends back the error
         )
-
-#unsafe method 
-'''
- queryset=User
-    serializer_class = RegisterSerializer #Tells this view which serializer to use by default
-    permission_classes = [AllowAny]   #allows everyone to view
-
-    def get(self, request, *args, **kwargs):
-        data = User.objects.all()
-        serializer = self.get_serializer(data, many=True)
-        return Response(serializer.data)
-'''

@@ -1,5 +1,13 @@
 from rest_framework.permissions import BasePermission
 
+class Admin(BasePermission):
+    def has_permission(self, request, view):
+        return (
+            request.user.is_authenticated
+            and hasattr(request.user, 'profile')
+            and request.user.profile.role == 'ADMIN'
+        )
+
 class Librarian(BasePermission):
     def has_permission(self, request, view):
         return (
