@@ -1,8 +1,9 @@
 
 from django.urls import path
-from apps.payments.api.views import InitiatePaymentView, PaymentView
+from apps.payments.api.views import InitiatePaymentView, PaymentView, VerifyPaymentView
 
 urlpatterns = [
     path("", PaymentView.as_view(), name="payment-api"),
     path("initiate/",InitiatePaymentView.as_view(),name="initiate-payment",),
+    path("verify/", VerifyPaymentView.as_view(), name="verify-payment"),
 ]

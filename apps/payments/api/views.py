@@ -3,9 +3,11 @@ from rest_framework.response import Response
 import requests
 from django.conf import settings #from apps.payments.api.services import create_khalti_url
 from rest_framework import status
-from apps.payments.api.services import create_khalti_url #Calls the service function that sends the payment request to Khalti
+from apps.payments.api.services import create_khalti_url, verify_khalti_payment #Calls the service function that sends the payment request to Khalti
 from apps.payments.api.serializers import InitiatePaymentSerializer, PaymentSerializer
 from apps.payments.models import Payment, PaymentStatus
+from apps.purchases.models import PurchaseStatus
+from django.utils import timezone
 
 
 class PaymentView(GenericAPIView):
@@ -76,6 +78,71 @@ class InitiatePaymentView(GenericAPIView):
                     "amount": payment.amount,
                     "currency": payment.currency,
                     "payment_url": khalti_response["payment_url"],
+                },
+                status.HTTP_200_OK,
+            )
+
+
+
+
+class VerifyPaymentView(GenericAPIView):
+
+    def post(self, request, *args, **kwargs):
+        pidx = request.data.get("pidx") #request.data contains the data sent by the client.
+
+        if not pidx:  #This checks whether the client provided a payment identifier.
+            return Response(
+                {"message": "Please provide pidx."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        else:
+            try:  #This part searches your local database.                  
+                payment = Payment.objects.get(pidx=pidx)
+            except Payment.DoesNotExist:
+                return Response(
+                    {"message": "Payment not found."},
+                    status.HTTP_404_NOT_FOUND,
+                )
+
+            try:
+                result = verify_khalti_payment(payment.pidx)
+            except requests.RequestException:
+                return Response(
+                    {"message": "Unable to verify payment with Khalti."},
+                    status.HTTP_502_BAD_GATEWAY,
+                )
+
+            if result.get("status") != "Completed":
+                return Response(
+                    {
+                        "message": "Payment has not been completed.",
+                        "payment_status": result.get("status"),
+                    },
+                    status.HTTP_400_BAD_REQUEST,
+                )
+
+            if int(result.get("amount", 0)) != payment.amount:
+                return Response(
+                    {"message": "Payment amount does not match."},
+                    status.HTTP_400_BAD_REQUEST,
+                )
+
+            payment.status = PaymentStatus.COMPLETED
+            payment.verified_at = __import__("django.utils.timezone", fromlist=["now"]).now()
+            payment.save(update_fields=["status", "verified_at"])
+
+            purchase = payment.purchase
+            purchase.status = PurchaseStatus.COMPLETED
+            purchase.save(update_fields=["status"])
+
+            return Response(
+                {
+                    "message": "Payment verified successfully.",
+                    "payment_id": payment.id,
+                    "purchase_id": purchase.id,
+                    "payment_status": payment.status,
+                    "purchase_status": purchase.status,
                 },
                 status.HTTP_200_OK,
             )

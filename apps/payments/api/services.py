@@ -3,7 +3,7 @@ import requests
 from django.conf import settings
 
 
-def create_khalti_url(
+def create_khalti_url( #Sends the purchase and customer details to Khalti and receives a payment URL.
     amount,
     purchase_order_id,
     purchase_order_name,
@@ -28,7 +28,7 @@ def create_khalti_url(
 
     headers = {
         "Authorization": f"Key {settings.KHALTI_SECRET_KEY}",
-        "Content-Type": "application/json",
+        "Content-Type": "application/json", #This tells Khalti that the request body contains JSON data.
     }
 
     response = requests.post(
@@ -39,4 +39,30 @@ def create_khalti_url(
     )
     response.raise_for_status()
 
+    return response.json()
+
+
+
+
+
+def verify_khalti_payment(pidx):
+    url = "https://dev.khalti.com/api/v2/epayment/lookup/"
+
+    payload = {
+        "pidx": pidx,
+    }
+
+    headers = {
+        "Authorization": f"Key {settings.KHALTI_SECRET_KEY}",
+        "Content-Type": "application/json",
+    }
+
+    response = requests.post(
+        url,
+        json=payload,
+        headers=headers,
+        timeout=30,
+    )
+
+    response.raise_for_status()
     return response.json()
