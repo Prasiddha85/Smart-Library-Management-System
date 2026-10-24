@@ -1,0 +1,141 @@
+{% extends 'home/librarian_base.html' %}
+{% load static %}
+
+{% block title %}Purchase Management | Smart Library{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/purchase_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="purchase-management">
+
+    <section class="purchase-hero">
+        <div>
+            <span class="purchase-eyebrow">LIBRARIAN DASHBOARD</span>
+            <h1>Purchase Management</h1>
+            <p>
+                Monitor book purchases, customer information, payment statuses,
+                and purchase records in one place.
+            </p>
+        </div>
+
+        <div class="hero-mark" aria-hidden="true">&#128218;</div>
+    </section>
+
+    <section class="purchase-records">
+
+        <div class="records-heading">
+            <div>
+                <span class="purchase-eyebrow">RECORDS OVERVIEW</span>
+                <h2>All Purchases</h2>
+                <p>Review customer and purchase details.</p>
+            </div>
+
+            <span class="record-count">
+                {{ total_purchases }} record{{ total_purchases|pluralize }}
+            </span>
+        </div>
+
+        {% if purchases %}
+        <div class="purchase-table-wrapper">
+            <table class="purchase-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Purchase</th>
+                        <th scope="col">Book</th>
+                        <th scope="col">Customer</th>
+                        <th scope="col">Contact</th>
+                        <th scope="col">Purchase Date</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for purchase in purchases %}
+                    <tr>
+                        <td>
+                            <span class="purchase-id">
+                                #{{ purchase.id }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="book-information">
+                                <span class="book-name">
+                                    {{ purchase.book.title }}
+                                </span>
+                            </div>      
+                        </td>
+
+                        <td>
+                            <span class="customer-name">
+                                {{ purchase.customer_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="customer-contact">
+                                <span>{{ purchase.customer_email }}</span>
+                                <span>
+                                    {% if purchase.customer_phone %}
+                                        {{ purchase.customer_phone }}
+                                    {% else %}
+                                        <span class="no-value">Not provided</span>
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="purchase-date">
+                                <span>
+                                    {{ purchase.created_at|date:"M d, Y" }}
+                                </span>
+                                <small>
+                                    {{ purchase.created_at|date:"h:i A" }}
+                                </small>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="purchase-amount">
+                                Rs. {{ purchase.amount|floatformat:2 }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="purchase-status status-{{ purchase.status|lower }}">
+                                <span class="status-indicator" aria-hidden="true"></span>
+                                {{ purchase.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="records-footer">
+            <span>Showing all purchase records</span>
+            <span class="read-only-label">
+                <span aria-hidden="true">&#10003;</span>
+                Read-only monitoring
+            </span>
+        </div>
+
+        {% else %}
+        <div class="purchase-empty-state">
+            <div class="empty-symbol" aria-hidden="true">&#128218;</div>
+            <h3>No purchase records yet</h3>
+            <p>
+                Purchase records will appear here when customers make purchases.
+            </p>
+        </div>
+        {% endif %}
+
+    </section>
+
+</main>
+{% endblock %}
