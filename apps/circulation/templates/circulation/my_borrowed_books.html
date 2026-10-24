@@ -1,0 +1,170 @@
+
+{% extends "home/member_base.html" %}
+{% load static %}
+
+{% block title %}My Library | Smart Library{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/my_borrowed_books.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="my-library-page">
+
+    <!-- Hero banner -->
+    <section class="library-hero">
+        <div class="hero-content">
+            <span class="hero-label">YOUR PERSONAL LIBRARY</span>
+            <h1>Every book has a story.<br>Keep yours going.</h1>
+            <p>
+                Keep track of your borrowed books, upcoming due dates,
+                and reservations—all in one place.
+            </p>
+            <a href="{% url 'books' %}" class="hero-button">
+                Explore the collection <span>↗</span>
+            </a>
+        </div>
+        <div class="hero-decoration">01</div>
+    </section>
+
+    <!-- Borrowed books -->
+    <section class="library-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">YOUR READING LIST</span>
+                <h2>Borrowed books</h2>
+                <p>Books currently associated with your account.</p>
+            </div>
+            <span class="count-pill">
+                {{ circulations|length }} records
+            </span>
+        </div>
+
+        <div class="table-card">
+            <div class="table-scroll">
+                <table class="library-table">
+                    <thead>
+                        <tr>
+                            <th>BOOK</th>
+                            <th>ISSUED ON</th>
+                            <th>DUE DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in circulations %}
+                        <tr>
+                            <td>
+                                <div class="book-cell">
+                                    <div class="book-cover">
+                                        {% if item.book.cover_image %}
+                                            <img
+                                                src="{{ item.book.cover_image.url }}"
+                                                alt="{{ item.book.title }}"
+                                            >
+                                        {% else %}
+                                            <div class="cover-placeholder">
+                                                <span>BOOK</span>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="book-details">
+                                        <strong>{{ item.book.title }}</strong>
+                                        <span>Library collection</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="date-value">
+                                    {{ item.issued_at|date:"d M Y" }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="date-value">
+                                    {{ item.due_date|date:"d M Y" }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="status-pill status-{{ item.status|lower }}">
+                                    {{ item.get_status_display }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">
+                                    <span class="empty-icon">▤</span>
+                                    <h3>Your reading journey starts here.</h3>
+                                    <p>You don't have any circulation records yet.</p>
+                                    <a href="{% url 'books' %}" class="text-link">
+                                        Find your next book ↗
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservations -->
+    <section class="library-section reservations-section">
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">SAVED FOR YOU</span>
+                <h2>Your reservations</h2>
+                <p>Books you've reserved from the library.</p>
+            </div>
+            <span class="count-pill burgundy-count">
+                {{ my_reservations|length }} reserved
+            </span>
+        </div>
+
+        <div class="reservation-grid">
+            {% for reservation in my_reservations %}
+            <article class="reservation-card">
+                <div class="reservation-cover">
+                    {% if reservation.book.cover_image %}
+                        <img
+                            src="{{ reservation.book.cover_image.url }}"
+                            alt="{{ reservation.book.title }}"
+                        >
+                    {% else %}
+                        <div class="cover-placeholder">
+                            <span>BOOK</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="reservation-info">
+                    <span class="reservation-label">RESERVATION</span>
+                    <h3>{{ reservation.book.title }}</h3>
+                    <p>
+                        Reserved on
+                        <strong>{{ reservation.reserved_at|date:"d M Y" }}</strong>
+                    </p>
+                    <span class="status-pill status-reserved">Reserved</span>
+                </div>
+
+                <span class="reservation-mark">↗</span>
+            </article>
+            {% empty %}
+            <div class="empty-reservations">
+                <div class="empty-icon">◇</div>
+                <div>
+                    <h3>No reservations yet</h3>
+                    <p>Reserve a book to see it appear here.</p>
+                </div>
+                <a href="{% url 'books' %}" class="text-link">
+                    Browse books ↗
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}

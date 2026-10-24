@@ -8,6 +8,7 @@ from apps.accounts.mixins import LibrarianRequiredMixin
 from apps.circulation.models import Circulation, Reservation, Status
 from apps.circulation.forms import CirculationForm, ReservationForm
 from apps.books.models import Book
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 
 class CirculationListView(LibrarianRequiredMixin, ListView):
@@ -77,21 +78,38 @@ def return_book(request, pk):
 
 
 
-class ReservationListView(ListView):
+class ReservationListView(LibrarianRequiredMixin, ListView):
     model = Reservation
     template_name = 'circulation/reservation.html'
     context_object_name = 'reservations'
     ordering = ['-reserved_at']
 
 
-class ReservationCreateView(CreateView):
+class ReservationCreateView(LibrarianRequiredMixin, CreateView):
     model = Reservation
     form_class = ReservationForm
     template_name = 'circulation/reservation_create.html'
     success_url = reverse_lazy('reservation-list')
 
 
-class ReservationDeleteView(DeleteView):
+class ReservationDeleteView(LibrarianRequiredMixin, DeleteView):
     model = Reservation
     template_name = 'circulation/reservation_delete.html'
     success_url = reverse_lazy('reservation-list')
+
+
+
+
+class MyBorrowedBooksView(LoginRequiredMixin, ListView):
+    model = Circulation
+    template_name = 'circulation/my_borrowed_books.html'
+    context_object_name = 'circulations'
+    login_url = '/smart-library/accounts/login/'
+
+    def get_queryset(self):
+        return Circulation.objects.filter(member=self.request.user).select_related('book')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['my_reservations'] = Reservation.objects.filter(member=self.request.user).select_related('book')
+        return context

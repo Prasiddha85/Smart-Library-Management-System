@@ -1,7 +1,7 @@
 
 from django.urls import path
 
-from apps.circulation.views import CirculationListView,CirculationCreateView,CirculationDeleteView,ReservationListView,ReservationCreateView,ReservationDeleteView,return_book
+from apps.circulation.views import CirculationListView,CirculationCreateView,CirculationDeleteView, MyBorrowedBooksView,ReservationListView,ReservationCreateView,ReservationDeleteView,return_book
 
 urlpatterns = [
     path("", CirculationListView.as_view(), name="circulation-list"),
@@ -11,4 +11,5 @@ urlpatterns = [
     path("reservation/", ReservationListView.as_view(), name="reservation-list"),
     path("reservation/create/", ReservationCreateView.as_view(), name="reservation-create"),
     path("reservation/delete/<int:pk>/", ReservationDeleteView.as_view(), name="reservation-delete"),
+    path('my-borrowed-books/',MyBorrowedBooksView.as_view(),name='my-borrowed-books'),
 ]
