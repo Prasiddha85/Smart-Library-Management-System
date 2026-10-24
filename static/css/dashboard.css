@@ -584,3 +584,255 @@
         transform: none;
     }
 }
+
+
+
+
+/* =====================================
+   SLMS ABOUT US — GRAND EMERALD DESIGN
+===================================== */
+
+.slms-about {
+    --slms-cream: #E6E2DA;
+    --slms-charcoal: #101111;
+    --slms-emerald: #154230;
+    --slms-burgundy: #5D1E21;
+    --slms-gold: #A6824A;
+    --slms-light-gold: #E6C995;
+    --slms-white: #FFFFFF;
+    --slms-border: #D4CEC3;
+    --slms-muted: #514D46;
+    --slms-soft-bg: #F8F6F1;
+
+    margin-top: 35px;
+    padding: 60px 35px;
+    color: var(--slms-cream);
+    background: var(--slms-emerald);
+    border: 1px solid var(--slms-gold);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.slms-about-inner {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* OUR STORY heading */
+
+.slms-about-heading {
+    max-width: 850px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.slms-about-eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--slms-light-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.slms-about-heading h2 {
+    margin: 0 0 18px;
+    color: var(--slms-white);
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.slms-about-heading h2 span {
+    display: block;
+    color: var(--slms-light-gold);
+}
+
+.slms-about-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--slms-cream);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Centered project introduction */
+
+.slms-about-intro {
+    max-width: 850px;
+    margin: 0 auto 30px;
+    padding: 36px 38px;
+    text-align: center;
+    background: rgba(16, 17, 17, 0.18);
+    border: 1px solid rgba(230, 201, 149, 0.45);
+    border-radius: 10px;
+}
+
+.slms-about-tag {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--slms-light-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.slms-about-intro h3 {
+    margin: 0 auto 22px;
+    color: var(--slms-white);
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 750;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.slms-about-intro p {
+    max-width: 720px;
+    margin: 0 auto 16px;
+    color: var(--slms-cream);
+    font-size: 15px;
+    line-height: 2;
+    text-align: center;
+}
+
+.slms-about-intro p:last-child {
+    margin-bottom: 0;
+}
+
+/* Features and technology details */
+
+.slms-about-details {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px 34px;
+    color: var(--slms-charcoal);
+    background: var(--slms-soft-bg);
+    border: 1px solid var(--slms-light-gold);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.slms-about-details h3 {
+    margin: 0 0 16px;
+    color: var(--slms-emerald);
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.slms-about-details p {
+    margin: 0 0 18px;
+    color: var(--slms-muted);
+    font-size: 15px;
+    line-height: 1.95;
+    text-align: center;
+}
+
+
+/* View More / View Less button */
+
+.slms-about-toggle-wrapper {
+    margin: 28px auto;
+    text-align: center;
+}
+
+.slms-about-button {
+    display: inline-block;
+    padding: 12px 30px;
+    color: #101111;
+    background: #A6824A;
+    border: 1px solid #A6824A;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(16, 17, 17, 0.18);
+    transition: all 0.25s ease;
+}
+
+.slms-about-button:hover {
+    color: #101111;
+    background: #E6C995;
+    border-color: #E6C995;
+    box-shadow: 0 6px 14px rgba(16, 17, 17, 0.22);
+    transform: translateY(-2px);
+}
+
+.slms-about-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(16, 17, 17, 0.15);
+}
+
+.slms-about-button:focus-visible {
+    outline: 2px solid #E6C995;
+    outline-offset: 4px;
+}
+
+.slms-about-details[hidden] {
+    display: none;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    .slms-about {
+        margin-top: 25px;
+        padding: 38px 20px;
+    }
+
+    .slms-about-heading {
+        margin-bottom: 28px;
+    }
+
+    .slms-about-intro {
+        padding: 27px 20px;
+        margin-bottom: 22px;
+    }
+
+    .slms-about-details {
+        padding: 24px 20px;
+    }
+
+    .slms-about-intro p,
+    .slms-about-details p,
+    .slms-about-heading p {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .slms-about-details h3 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slms-about {
+        padding: 30px 14px;
+        border-radius: 8px;
+    }
+
+    .slms-about-heading h2 {
+        font-size: 28px;
+    }
+
+    .slms-about-intro {
+        padding: 23px 15px;
+    }
+
+    .slms-about-intro h3 {
+        font-size: 25px;
+    }
+
+    .slms-about-details {
+        padding: 21px 15px;
+    }
+
+    .slms-about-button {
+        padding: 11px 23px;
+    }
+}
+

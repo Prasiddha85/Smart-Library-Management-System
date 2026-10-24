@@ -224,4 +224,111 @@
     </div>
 </section>
 
+
+
+
+
+<section class="slms-about" id="about-us">
+    <div class="slms-about-inner">
+
+        <div class="slms-about-heading">
+            <span class="slms-about-eyebrow">OUR STORY</span>
+
+            <h2>
+                More Than Books.
+                <span>A World of Possibilities.</span>
+            </h2>
+
+            <p>
+                A smart, convenient way to explore books and experience
+                the possibilities of a digital library.
+            </p>
+        </div>
+
+        <div class="slms-about-intro">
+            <span class="slms-about-tag">BEHIND THE PROJECT</span>
+
+            <h3>Built with curiosity. Designed for learning.</h3>
+
+            <p>
+                I'm a first-year BScIT student at Vedas College,
+                developing this Smart Library Management System
+                while learning Django through Broadway Infosys.
+                This project is an opportunity to turn what I learn
+                into a practical web application.
+            </p>
+
+            <p>
+                The goal is to bring useful library functions
+                together in one place, while exploring how modern
+                websites manage information, users, and online
+                services.
+            </p>
+        </div>
+
+        <!-- View More button appears before the details -->
+        <div class="slms-about-toggle-wrapper">
+            <button
+                type="button"
+                class="slms-about-button"
+                id="slms-about-toggle"
+                aria-expanded="false"
+                aria-controls="slms-about-more"
+            >
+                View More
+            </button>
+        </div>
+
+        <!-- Expandable details -->
+        <div class="slms-about-details" id="slms-about-more" hidden>
+            <h3>Discover What Powers Our Library</h3>
+
+            <p>
+                The Smart Library Management System provides a convenient
+                platform for exploring books, viewing book details,
+                creating accounts, and securely logging in. Members can
+                borrow and return books, access circulation services,
+                and purchase books through a payment process integrated
+                with Khalti. Librarians can manage book records and
+                circulation activities, while administrators have
+                role-based access to manage the system.
+            </p>
+
+            <p>
+                The project uses Python and Django for backend
+                development, Django REST Framework for building APIs,
+                and SQLite for database management. HTML, CSS, and
+                Bootstrap support the frontend, while JSON Web Token
+                (JWT) provides API authentication. Khalti supports
+                payment integration, and Django Spectacular provides
+                API documentation.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    (function () {
+        const button = document.getElementById("slms-about-toggle");
+        const details = document.getElementById("slms-about-more");
+
+        if (!button || !details) return;
+
+        button.addEventListener("click", function () {
+            const expanded =
+                button.getAttribute("aria-expanded") === "true";
+
+            details.hidden = expanded;
+            button.setAttribute("aria-expanded", String(!expanded));
+            button.textContent = expanded ? "View More" : "View Less";
+        });
+    })();
+</script>
+
+
+
+            
+
+
 {% endblock %}

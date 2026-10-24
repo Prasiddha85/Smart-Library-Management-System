@@ -58,31 +58,32 @@
             <div class="col-lg-4 col-md-12">
                 <h5 class="footer-heading">Quick Links</h5>
 
-                <a href="#" class="footer-link">
+                <a href="{% url 'dashboard' %}" class="footer-link">
                     <i class="bi bi-house-door-fill"></i>
                     <span>Home</span>
                 </a>
 
-                <a href="#" class="footer-link">
+                <a href="{% url 'books' %}" class="footer-link">
                     <i class="bi bi-book-fill"></i>
                     <span>Browse Books</span>
                 </a>
 
-                <a href="#" class="footer-link">
-                    <i class="bi bi-collection-fill"></i>
-                    <span>My Library</span>
+                <a href="{% url 'dashboard' %}#about-us" class="footer-link">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span>About Us</span>
                 </a>
 
-                <a href="#" class="footer-link">
+                <a href="{% url 'membership-plans' %}" class="footer-link">
                     <i class="bi bi-award-fill"></i>
                     <span>Membership Plans</span>
                 </a>
 
-                <a href="mailto:sllibrary@gmail.com" class="footer-link">
+                <a href="#contact-us" class="footer-link">
                     <i class="bi bi-chat-dots-fill"></i>
                     <span>Contact Us</span>
                 </a>
             </div>
+
 
         </div>
 
