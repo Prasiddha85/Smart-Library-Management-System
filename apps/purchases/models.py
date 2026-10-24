@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 class PurchaseStatus(models.TextChoices):
     PENDING = "Pending", "Pending"
@@ -7,6 +8,7 @@ class PurchaseStatus(models.TextChoices):
 
 
 class Purchase(models.Model):
+    user = models.ForeignKey(User,on_delete=models.PROTECT,null=True,blank=True)
     book = models.ForeignKey("books.Book",on_delete=models.CASCADE,related_name="purchases")
     customer_name = models.CharField(max_length=100)
     customer_email = models.EmailField()

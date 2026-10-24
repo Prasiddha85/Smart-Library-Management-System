@@ -39,58 +39,50 @@
     <div class="row g-4">
 
         <!-- My Borrowings -->
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-4">
             <div class="member-card">
                 <div class="member-card-icon" aria-hidden="true">📚</div>
                 <h3>My Borrowings</h3>
                 <p>
-                    View the books you currently have borrowed
-                    from the library.
+                    Track your borrowed books, due dates,
+                    and return status in one place.
                 </p>
-                <a href="{% url 'my-borrowed-books' %}">View Borrowings →</a>
+                <a href="{% url 'my-borrowed-books' %}">
+                    View Borrowings
+                </a>
             </div>
         </div>
 
-        <!-- Due Dates -->
-        <div class="col-md-6 col-xl-3">
+        <!-- My Reservations -->
+        <div class="col-md-6 col-xl-4">
             <div class="member-card">
-                <div class="member-card-icon" aria-hidden="true">📅</div>
-                <h3>Due Dates</h3>
+                <div class="member-card-icon" aria-hidden="true">🔖</div>
+                <h3>My Purchasess</h3>
                 <p>
-                    Keep track of return dates and stay updated
-                    on your borrowed books.
+                    Keep track of the books you've purchased
+                    from the library.
                 </p>
-                <a href="#">Check Due Dates →</a>
+                <a href="{% url 'my-purchases' %}">View Purchases</a>
             </div>
         </div>
 
         <!-- Book Catalog -->
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-4">
             <div class="member-card">
                 <div class="member-card-icon" aria-hidden="true">🔎</div>
                 <h3>Book Catalog</h3>
                 <p>
-                    Explore the library collection and discover
-                    books that interest you.
+                    Explore the collection, discover new titles,
+                    and find books to borrow or purchase.
                 </p>
-                <a href="{% url 'books' %}">Browse Catalog →</a>
-            </div>
-        </div>
-
-        <!-- My Profile -->
-        <div class="col-md-6 col-xl-3">
-            <div class="member-card">
-                <div class="member-card-icon" aria-hidden="true">👤</div>
-                <h3>My Profile</h3>
-                <p>
-                    View your account information and manage
-                    your personal details.
-                </p>
-                <a href="#">View Profile →</a>
+                <a href="{% url 'books' %}">
+                    Browse Catalog
+                </a>
             </div>
         </div>
 
     </div>
+
 </section>
 
 

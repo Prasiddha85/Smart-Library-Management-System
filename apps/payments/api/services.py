@@ -26,6 +26,8 @@ def create_khalti_url( #Sends the purchase and customer details to Khalti and re
         },
     }
 
+    print("Khalti key loaded:", bool(settings.KHALTI_SECRET_KEY))
+
     headers = {
         "Authorization": f"Key {settings.KHALTI_SECRET_KEY}",
         "Content-Type": "application/json", #This tells Khalti that the request body contains JSON data.
@@ -37,10 +39,18 @@ def create_khalti_url( #Sends the purchase and customer details to Khalti and re
         headers=headers,
         timeout=30,
     )
-    response.raise_for_status()
+
+    print("Khalti request amount:", payload["amount"])
+    print("Khalti response status:", response.status_code)
+
+    try:
+        response.raise_for_status()
+    except requests.HTTPError:
+        print("Khalti status code:", response.status_code)
+        print("Khalti response:", response.text)
+        raise
 
     return response.json()
-
 
 
 

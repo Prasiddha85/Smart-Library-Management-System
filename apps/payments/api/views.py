@@ -63,7 +63,6 @@ class InitiatePaymentView(GenericAPIView):
             except requests.RequestException:
                 payment.status = PaymentStatus.FAILED
                 payment.save(update_fields=["status"])
-
                 return Response(
                     {"message": "Unable to initiate payment with Khalti."},
                     status.HTTP_502_BAD_GATEWAY,

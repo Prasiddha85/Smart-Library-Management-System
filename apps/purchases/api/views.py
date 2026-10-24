@@ -15,7 +15,7 @@ class PurchaseView(GenericAPIView):
         serializer = self.get_serializer(data=request.data)
 
         if serializer.is_valid():
-            purchase = serializer.save()
+            purchase = serializer.save(user=request.user)
 
             return Response(
                 {

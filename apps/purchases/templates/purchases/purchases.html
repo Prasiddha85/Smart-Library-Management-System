@@ -86,6 +86,25 @@
 
         const bookId = "{{ book.id }}";
 
+        
+        
+        function getCookie(name) {
+            const cookies = document.cookie.split(";");
+
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+
+                if (cookie.startsWith(name + "=")) {
+                    return decodeURIComponent(
+                        cookie.substring(name.length + 1)
+                    );
+                }
+            }
+
+            return null;
+        }
+
+
 
         function showMessage(text, type = "danger") {
             message.textContent = text;
@@ -109,9 +128,13 @@
                 // Create the purchase.
                 const purchaseResponse = await fetch("/api/purchases/", {
                     method: "POST",
+                    credentials: "same-origin",
+                    
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        "X-CSRFToken": getCookie("csrftoken")
                     },
+
                     body: JSON.stringify({
                         book: bookId,
                         customer_name: document.getElementById("customer_name").value.trim(),
@@ -132,9 +155,13 @@
                     "/api/payments/initiate/",
                     {
                         method: "POST",
+                        credentials: "same-origin",
+                        
                         headers: {
-                            "Content-Type": "application/json"
+                            "Content-Type": "application/json",
+                            "X-CSRFToken": getCookie("csrftoken")
                         },
+
                         body: JSON.stringify({
                             purchase_id: purchaseResult.data.id
                         })

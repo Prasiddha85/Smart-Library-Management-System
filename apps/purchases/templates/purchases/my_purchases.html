@@ -1,0 +1,133 @@
+{% extends 'home/member_base.html' %}
+{% load static %}
+
+{% block title %}My Purchases | Smart Library{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/my_purchases.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- Library Hero -->
+<section class="library-hero">
+    <div class="library-hero-content">
+        <p class="hero-eyebrow">YOUR PERSONAL COLLECTION</p>
+        <h1>My Purchases</h1>
+        <p class="hero-description">
+            Every book you choose becomes part of your reading journey.
+            Keep track of your orders and their latest status here.
+        </p>
+
+        <a href="{% url 'books' %}" class="hero-button">
+            Explore More Books <span aria-hidden="true">→</span>
+        </a>
+    </div>
+
+    <div class="hero-decoration" aria-hidden="true">
+        <span class="hero-book hero-book-one">BOOKS</span>
+        <span class="hero-book hero-book-two">READ</span>
+        <span class="hero-book hero-book-three">GROW</span>
+    </div>
+</section>
+
+<!-- Purchase History -->
+<section class="purchase-section">
+    <div class="purchase-section-heading">
+        <div>
+            <p class="section-eyebrow">YOUR READING JOURNEY</p>
+            <h2>Purchase History</h2>
+            <p>Review the books you've purchased and their order status.</p>
+        </div>
+
+        <span class="purchase-count">
+            {{ total_purchases }} order{{ total_purchases|pluralize }}
+        </span>
+    </div>
+
+    <div class="purchase-table-wrapper">
+        <table class="purchase-table">
+            <thead>
+                <tr>
+                    <th scope="col">Book</th>
+                    <th scope="col">Book Details</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Purchase Date</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for purchase in purchases %}
+                <tr>
+                    <td>
+                        <div class="purchase-cover">
+                            {% if purchase.book.cover_image %}
+                                <img
+                                    src="{{ purchase.book.cover_image.url }}"
+                                    alt="Cover of {{ purchase.book.title }}"
+                                >
+                            {% else %}
+                                <div class="cover-placeholder" aria-label="No cover available">
+                                    <span aria-hidden="true">📖</span>
+                                    <small>SLMS</small>
+                                </div>
+                            {% endif %}
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="purchase-book-details">
+                            <h3>{{ purchase.book.title }}</h3>
+                            <p>Order #{{ purchase.id }}</p>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="purchase-price">
+                            Rs. {{ purchase.amount|floatformat:2 }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="purchase-date">
+                            {{ purchase.created_at|date:"M d, Y" }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="status-badge status-{{ purchase.status|lower }}">
+                            <span class="status-dot"></span>
+                            {{ purchase.status }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5">
+                        <div class="empty-purchases">
+                            <div class="empty-icon">📚</div>
+                            <h3>Your reading journey starts here</h3>
+                            <p>
+                                You haven't made any purchases yet.
+                                Find a book that interests you and make it yours.
+                            </p>
+                            <a href="{% url 'books' %}" class="empty-button">
+                                Browse Book Catalog →
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <p class="purchase-note">
+        <span aria-hidden="true">✦</span>
+        Keep exploring, keep learning, and let every book open a new door.
+    </p>
+</section>
+
+{% endblock %}
