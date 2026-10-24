@@ -1,0 +1,176 @@
+
+:root {
+    --slms-cream: #E6E2DA;
+    --slms-charcoal: #101111;
+    --slms-emerald: #154230;
+    --slms-burgundy: #5D1E21;
+    --slms-gold: #A6824A;
+    --slms-light-gold: #E6C995;
+    --slms-white: #FFFFFF;
+    --slms-border: #D4CEC3;
+    --slms-muted: #514D46;
+    --slms-soft-bg: #F8F6F1;
+}
+
+/* Main page background */
+body {
+    background: var(--slms-emerald);
+    color: var(--slms-charcoal);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 1px 0;
+}
+
+/* Purchase form card */
+.purchase-card {
+    max-width: 620px;
+    margin: 60px auto;
+    padding: 36px;
+    background: var(--slms-cream);
+    border: 1px solid var(--slms-light-gold);
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(16, 17, 17, 0.25);
+}
+
+/* Heading */
+.page-title {
+    color: var(--slms-emerald);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--slms-muted);
+    line-height: 1.6;
+}
+
+/* Selected book information */
+.book-summary {
+    background: var(--slms-soft-bg);
+    border: 1px solid var(--slms-border);
+    border-left: 5px solid var(--slms-gold);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 26px 0;
+}
+
+.book-summary h5 {
+    color: var(--slms-emerald);
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.book-summary p {
+    color: var(--slms-charcoal);
+}
+
+/* Form labels */
+.form-label {
+    color: var(--slms-emerald);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Form fields */
+.form-control {
+    padding: 12px 14px;
+    color: var(--slms-charcoal);
+    background: var(--slms-white);
+    border: 1px solid var(--slms-border);
+    border-radius: 9px;
+}
+
+.form-control::placeholder {
+    color: var(--slms-muted);
+    opacity: 0.75;
+}
+
+.form-control:focus {
+    color: var(--slms-charcoal);
+    background: var(--slms-white);
+    border-color: var(--slms-emerald);
+    box-shadow: 0 0 0 3px rgba(21, 66, 48, 0.15);
+}
+
+/* Purchase button */
+.purchase-btn,
+.cancel-btn {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 9px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.purchase-btn {
+    background: var(--slms-emerald);
+    color: var(--slms-white);
+    border: 1px solid var(--slms-emerald);
+}
+
+.purchase-btn:hover {
+    background: #0F3325;
+    color: var(--slms-light-gold);
+    transform: translateY(-1px);
+}
+
+.purchase-btn:focus-visible,
+.cancel-btn:focus-visible {
+    outline: 3px solid var(--slms-gold);
+    outline-offset: 3px;
+}
+
+.purchase-btn:disabled {
+    background: var(--slms-muted);
+    border-color: var(--slms-muted);
+    color: var(--slms-white);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Cancel button */
+.cancel-btn {
+    margin-top: 11px;
+    background: transparent;
+    color: var(--slms-burgundy);
+    border: 1px solid var(--slms-burgundy);
+}
+
+.cancel-btn:hover {
+    background: var(--slms-burgundy);
+    color: var(--slms-white);
+}
+
+/* Error messages */
+.alert-danger {
+    background: #F5E5E3;
+    color: var(--slms-burgundy);
+    border: 1px solid #D9B7B4;
+    border-radius: 9px;
+}
+
+/* Success messages */
+.alert-success {
+    background: #E2EDE5;
+    color: var(--slms-emerald);
+    border: 1px solid #B8CDBD;
+    border-radius: 9px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 576px) {
+    .purchase-card {
+        margin: 24px auto;
+        padding: 23px;
+        border-radius: 14px;
+    }
+
+    .page-title {
+        font-size: 1.65rem;
+    }
+}

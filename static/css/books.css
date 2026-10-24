@@ -380,12 +380,12 @@
     color: #5D1E21;
 }
 
+
 /* Purchase button */
 .purchase-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
     width: 100%;
     min-height: 40px;
     margin-top: 2px;
@@ -397,21 +397,44 @@
     font-family: Arial, Helvetica, sans-serif;
     font-size: 11px;
     font-weight: 700;
+    line-height: 1.4;
     text-align: center;
+    text-decoration: none;
     overflow-wrap: anywhere;
+    cursor: pointer;
+    opacity: 1;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.purchase-button:hover {
+    background: #C09D62;
+    border-color: #C09D62;
+    color: #101111;
+    text-decoration: none;
+}
+
+.purchase-button:focus-visible {
+    outline: 2px solid #154230;
+    outline-offset: 3px;
+}
+
+.purchase-disabled,
+.purchase-disabled:disabled {
+    border-color: #D4CEC2;
+    background: #F5F2EC;
+    color: #625F58;
     cursor: not-allowed;
-    opacity: 0.85;
+    opacity: 1;
 }
 
-.purchase-button span {
-    font-size: 14px;
-}
-
-.purchase-disabled {
+.purchase-disabled:hover,
+.purchase-disabled:disabled:hover {
     border-color: #D4CEC2;
     background: #F5F2EC;
     color: #625F58;
 }
+
 
 
 /* ================================================================= */
@@ -491,3 +514,4 @@
         transform: none;
     }
 }
+

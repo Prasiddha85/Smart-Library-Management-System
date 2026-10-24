@@ -1,3 +1,4 @@
+
 from rest_framework import status
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import AllowAny
@@ -19,10 +20,14 @@ class PurchaseView(GenericAPIView):
             return Response(
                 {
                     "message": "Purchase created successfully",
+                    "data": {
+                        "id": purchase.id,
+                    },
                 },
+                status=status.HTTP_201_CREATED,
             )
 
         return Response(
             serializer.errors,
-            status.HTTP_400_BAD_REQUEST,
+            status=status.HTTP_400_BAD_REQUEST,
         )

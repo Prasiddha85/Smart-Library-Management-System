@@ -9,43 +9,32 @@
 {% endblock %}
 
 {% block content %}
-
 <main class="catalog-page">
 
-    <!-- Page Header -->
     <section class="catalog-header">
         <div class="header-decoration">✦</div>
         <p class="eyebrow">THE ART OF READING</p>
-
         <h1>Book Catalogue</h1>
-
         <p class="header-description">
             Explore our collection. Discover your next great read.
         </p>
-
         <div class="header-divider">
             <span></span> ◆ <span></span>
         </div>
     </section>
 
-    <!-- Search Section -->
     <section class="search-section">
-
         <div class="search-heading">
             <div>
                 <p class="section-eyebrow">YOUR NEXT CHAPTER</p>
                 <h2>Find a Book</h2>
             </div>
-
             <span class="search-icon">⌕</span>
         </div>
 
-        <form action="{% url 'books' %}" method="get"
-              class="catalog-search">
-
+        <form action="{% url 'books' %}" method="get" class="catalog-search">
             <div class="search-input-wrapper">
                 <span class="search-symbol">⌕</span>
-
                 <input
                     type="search"
                     name="q"
@@ -64,23 +53,15 @@
                     Clear
                 </a>
             {% endif %}
-
         </form>
-
     </section>
 
-    <!-- Book Collection -->
     <section class="collection-section">
-
         <div class="collection-heading">
             <div>
-                <p class="section-eyebrow">
-                    CURATED FOR CURIOUS MINDS
-                </p>
-
+                <p class="section-eyebrow">CURATED FOR CURIOUS MINDS</p>
                 <h2>Explore Our Collection</h2>
             </div>
-
             <span class="collection-count">
                 {{ books|length }} BOOKS
             </span>
@@ -93,16 +74,10 @@
             </p>
         {% endif %}
 
-        <!-- Five-Column Grid -->
         <div class="book-grid">
-
             {% for i in books %}
-
                 <article class="book-card">
-
-                    <!-- Book Cover -->
                     <div class="book-cover">
-
                         {% if i.cover_image %}
                             <img
                                 src="{{ i.cover_image.url }}"
@@ -112,27 +87,19 @@
                         {% else %}
                             <div class="cover-placeholder">
                                 <span class="cover-ornament">✦</span>
-
                                 <span class="cover-book-icon">▤</span>
-
                                 <span class="cover-placeholder-title">
                                     {{ i.title }}
                                 </span>
-
                                 <span class="cover-bottom-ornament">
                                     ─── ◆ ───
                                 </span>
                             </div>
                         {% endif %}
-
                     </div>
 
-                    <!-- Book Details -->
                     <div class="book-card-content">
-
-                        <h3 class="book-title">
-                            {{ i.title }}
-                        </h3>
+                        <h3 class="book-title">{{ i.title }}</h3>
 
                         <p class="book-author">
                             {% for author in i.authors.all %}
@@ -142,66 +109,39 @@
                             {% endfor %}
                         </p>
 
-                        <!-- Price -->
                         <div class="book-price">
                             <span class="price-label">PRICE</span>
                             <strong>Rs. {{ i.price }}</strong>
                         </div>
 
-                        <!-- Availability -->
                         <div class="book-availability">
-
                             {% if i.available_copies > 0 %}
-
                                 <span class="availability-dot available-dot"></span>
                                 <span class="available-text">Available</span>
-
                             {% else %}
-
                                 <span class="availability-dot unavailable-dot"></span>
                                 <span class="unavailable-text">Out of Stock</span>
-
                             {% endif %}
-
                         </div>
 
-                        <!-- Purchase Button -->
                         {% if i.available_copies > 0 %}
-
-                            <button
-                                type="button"
+                            <a
+                                href="{% url 'purchase-page' %}?book_id={{ i.id }}"
                                 class="purchase-button"
-                                disabled
-                                title="Purchase functionality will be connected later"
-                            >
-                                Purchase <span>↗</span>
-                            </button>
-
+                            >Purchase</a>
                         {% else %}
-
                             <button
                                 type="button"
                                 class="purchase-button purchase-disabled"
                                 disabled
-                            >
-                                Out of Stock
-                            </button>
-
+                            >Out of Stock</button>
                         {% endif %}
-
                     </div>
-
                 </article>
-
             {% empty %}
-
-                <!-- Empty State -->
                 <div class="empty-state">
-
                     <div class="empty-icon">▤</div>
-
                     <p class="section-eyebrow">THE SHELVES AWAIT</p>
-
                     <h3>No Books Found</h3>
 
                     <p>
@@ -218,15 +158,10 @@
                             View All Books
                         </a>
                     {% endif %}
-
                 </div>
-
             {% endfor %}
-
         </div>
-
     </section>
 
 </main>
-
 {% endblock %}

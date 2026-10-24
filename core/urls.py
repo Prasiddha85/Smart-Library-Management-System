@@ -32,6 +32,7 @@ urlpatterns = [
     path('smart-library/books/', include('apps.books.urls')),
     path('smart-library/accounts/', include('apps.accounts.urls')),
     path('smart-library/circulation/', include('apps.circulation.urls')),
+    path('smart-library/purchases/', include('apps.purchases.urls')),
 ]
 if settings.DEBUG:
     urlpatterns += static(
