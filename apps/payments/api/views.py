@@ -8,10 +8,12 @@ from apps.payments.api.serializers import InitiatePaymentSerializer, PaymentSeri
 from apps.payments.models import Payment, PaymentStatus
 from apps.purchases.models import PurchaseStatus
 from django.utils import timezone
+from rest_framework.permissions import IsAuthenticated
 
 
 class PaymentView(GenericAPIView):
     serializer_class = PaymentSerializer #tells which serializer to use
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, *args, **kwargs):
         payments = Payment.objects.all().order_by("-created_at") #Give me all the payment records in the database, -created by sorts from newest to oldest
@@ -27,6 +29,7 @@ class PaymentView(GenericAPIView):
 
 class InitiatePaymentView(GenericAPIView):
     serializer_class = InitiatePaymentSerializer #tells Django which serializer to use
+    permission_classes = [IsAuthenticated]
 
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
@@ -86,6 +89,7 @@ class InitiatePaymentView(GenericAPIView):
 
 
 class VerifyPaymentView(GenericAPIView):
+    permission_classes = [IsAuthenticated]
 
     def post(self, request, *args, **kwargs):
         pidx = request.data.get("pidx") #request.data contains the data sent by the client.
@@ -104,6 +108,12 @@ class VerifyPaymentView(GenericAPIView):
                     {"message": "Payment not found."},
                     status.HTTP_404_NOT_FOUND,
                 )
+
+            if payment.status == PaymentStatus.COMPLETED:
+                return Response(
+                {"message": "Payment has already been verified."},
+                status.HTTP_400_BAD_REQUEST,
+    )
 
             try:
                 result = verify_khalti_payment(payment.pidx)
@@ -129,7 +139,7 @@ class VerifyPaymentView(GenericAPIView):
                 )
 
             payment.status = PaymentStatus.COMPLETED
-            payment.verified_at = __import__("django.utils.timezone", fromlist=["now"]).now()
+            payment.verified_at = timezone.now()
             payment.save(update_fields=["status", "verified_at"])
 
             purchase = payment.purchase

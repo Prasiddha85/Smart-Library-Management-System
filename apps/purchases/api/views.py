@@ -1,7 +1,7 @@
 
 from rest_framework import status
 from rest_framework.generics import GenericAPIView
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
 from apps.purchases.api.serializers import PurchaseSerializer
@@ -9,7 +9,7 @@ from apps.purchases.api.serializers import PurchaseSerializer
 
 class PurchaseView(GenericAPIView):
     serializer_class = PurchaseSerializer
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
 
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)

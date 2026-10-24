@@ -5,12 +5,12 @@ from rest_framework import status
 from apps.circulation.models import Circulation, Status
 from apps.circulation.api.serializer import CirculationSerializer
 from django.shortcuts import get_object_or_404
-from apps.accounts.api.permissions import Librarian
+from apps.accounts.api.permissions import Admin, Librarian
 
 class CirculationView(GenericAPIView):
     queryset = Circulation.objects.all()
     serializer_class = CirculationSerializer
-    permission_classes=[Librarian]
+    permission_classes = [Admin | Librarian]
 
     def get(self, request, *args, **kwargs):
         data = Circulation.objects.all()
@@ -53,7 +53,7 @@ class CirculationView(GenericAPIView):
 class UpdateCirculationView(GenericAPIView):
     queryset = Circulation.objects.all() #this view can work with circulation records
     serializer_class = CirculationSerializer 
-    permission_classes=[Librarian]
+    permission_classes = [Admin | Librarian]
 
     def get(self, request, id):
         data = get_object_or_404(Circulation, id=id)
@@ -85,7 +85,7 @@ class UpdateCirculationView(GenericAPIView):
 class ReturnBookView(GenericAPIView):
     queryset = Circulation.objects.all()
     serializer_class = CirculationSerializer
-    permission_classes=[Librarian]
+    permission_classes = [Admin | Librarian]
 
     def post(self, request, id, *args, **kwargs):
         circulation = get_object_or_404(Circulation, id=id)
