@@ -8,7 +8,7 @@ def purchase_page(request):
 
     book = get_object_or_404(Book, id=book_id)
 
-    return render(request, "purchases.html", {
+    return render(request, "purchases/purchases.html", {
         "book": book,
     })
 

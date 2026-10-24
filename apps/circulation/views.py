@@ -4,20 +4,20 @@ from django.views.generic import ListView, CreateView, DeleteView
 from django.db import transaction
 from django.db.models import F
 from django.core.exceptions import ValidationError
-
+from apps.accounts.mixins import LibrarianRequiredMixin
 from apps.circulation.models import Circulation, Reservation, Status
 from apps.circulation.forms import CirculationForm, ReservationForm
 from apps.books.models import Book
 
 
-class CirculationListView(ListView):
+class CirculationListView(LibrarianRequiredMixin, ListView):
     model = Circulation
     template_name = 'circulation/circulation.html'
     context_object_name = 'circulations'
     ordering = ['-issued_at']
 
 
-class CirculationCreateView(CreateView):
+class CirculationCreateView(LibrarianRequiredMixin, CreateView):
     model = Circulation
     form_class = CirculationForm
     template_name = "circulation/create.html"
@@ -40,7 +40,7 @@ class CirculationCreateView(CreateView):
         return super().form_valid(form)
 
 
-class CirculationDeleteView(DeleteView):
+class CirculationDeleteView(LibrarianRequiredMixin, DeleteView):
     model = Circulation
     template_name = "circulation/delete.html"
     success_url = reverse_lazy("circulation-list")
