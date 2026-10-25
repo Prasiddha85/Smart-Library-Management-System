@@ -75,4 +75,5 @@ def verify_khalti_payment(pidx):
     )
 
     response.raise_for_status()
+    print("Khalti response body:", response.text)
     return response.json()

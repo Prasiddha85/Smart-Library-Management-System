@@ -9,6 +9,7 @@ from apps.payments.models import Payment, PaymentStatus
 from apps.purchases.models import PurchaseStatus
 from django.utils import timezone
 from rest_framework.permissions import IsAuthenticated
+from django.shortcuts import redirect
 
 
 class PaymentView(GenericAPIView):
@@ -131,7 +132,7 @@ class VerifyPaymentView(GenericAPIView):
                     status.HTTP_400_BAD_REQUEST,
                 )
 
-            if int(result.get("amount", 0)) != payment.amount:
+            if int(result.get("total_amount", 0))!= payment.amount: #payment.amount:
                 return Response(
                     {"message": "Payment amount does not match."},
                     status.HTTP_400_BAD_REQUEST,
@@ -155,3 +156,36 @@ class VerifyPaymentView(GenericAPIView):
                 },
                 status.HTTP_200_OK,
             )
+
+
+def khalti_callback(request):
+    pidx = request.GET.get("pidx")
+    my_purchases_url = "/smart-library/purchases/my_purchases/"
+
+    if not pidx:
+        return redirect(my_purchases_url)
+
+    try:
+        payment = Payment.objects.get(pidx=pidx)
+        result = verify_khalti_payment(pidx)
+        print("Khalti callback pidx:", pidx)
+        print("Khalti lookup result:", result)
+    except (Payment.DoesNotExist, requests.RequestException):
+        return redirect(my_purchases_url)
+
+    if result.get("status") != "Completed":
+        return redirect(my_purchases_url)
+
+    if int(result.get("total_amount", 0)) != payment.amount:
+        return redirect(my_purchases_url)
+
+    if payment.status != PaymentStatus.COMPLETED:
+        payment.status = PaymentStatus.COMPLETED
+        payment.verified_at = timezone.now()
+        payment.save(update_fields=["status", "verified_at"])
+
+        purchase = payment.purchase
+        purchase.status = PurchaseStatus.COMPLETED
+        purchase.save(update_fields=["status"])
+
+    return redirect(my_purchases_url)
