@@ -9,6 +9,7 @@ from apps.circulation.models import Circulation, Reservation, Status
 from apps.circulation.forms import CirculationForm, ReservationForm
 from apps.books.models import Book
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.decorators import login_required
 
 
 class CirculationListView(LibrarianRequiredMixin, ListView):
@@ -57,7 +58,7 @@ class CirculationDeleteView(LibrarianRequiredMixin, DeleteView):
         return super().form_valid(form)
 
 
-
+@login_required(login_url='/smart-library/accounts/login/')
 def return_book(request, pk): 
     if request.method == "POST": 
         circulation = get_object_or_404(Circulation, pk=pk) #This searches the Circulation model for the record with primary key.
