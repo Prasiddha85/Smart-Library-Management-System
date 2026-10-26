@@ -1,4 +1,3 @@
-
 /* ==========================================
    SLMS BASE STYLES
 ========================================== */
@@ -17,7 +16,6 @@
 }
 
 /* Global */
-
 body {
     margin: 0;
     background-color: var(--slms-cream);
@@ -41,10 +39,6 @@ h4,
 }
 
 /* Navbar */
-
-/* Keep the main navigation visible while scrolling */
-
-/* Fixed Navbar */
 .slms-navbar {
     position: fixed !important;
     top: 0;
@@ -52,12 +46,10 @@ h4,
     right: 0;
     width: 100%;
     z-index: 1050;
-
     background-color: var(--slms-emerald);
     padding: 14px 0;
     border-bottom: 3px solid var(--slms-gold);
 }
-
 
 .slms-brand {
     display: flex;
@@ -114,7 +106,6 @@ h4,
 }
 
 /* Shared Primary Button */
-
 .slms-primary-btn {
     display: inline-block;
     padding: 12px 24px;
@@ -138,7 +129,6 @@ h4,
 }
 
 /* Shared Search Form */
-
 .library-search-section {
     margin-bottom: 45px;
     padding: 32px;
@@ -212,7 +202,6 @@ h4,
 }
 
 /* Responsive Base Layout */
-
 @media (max-width: 991.98px) {
     .slms-navbar .navbar-nav {
         align-items: stretch !important;

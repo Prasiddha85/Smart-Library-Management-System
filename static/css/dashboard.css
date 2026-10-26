@@ -586,8 +586,6 @@
 }
 
 
-
-
 /* =====================================
    SLMS ABOUT US — GRAND EMERALD DESIGN
 ===================================== */
@@ -620,7 +618,6 @@
 }
 
 /* OUR STORY heading */
-
 .slms-about-heading {
     max-width: 850px;
     margin: 0 auto 42px;
@@ -658,7 +655,6 @@
 }
 
 /* Centered project introduction */
-
 .slms-about-intro {
     max-width: 850px;
     margin: 0 auto 30px;
@@ -701,7 +697,6 @@
 }
 
 /* Features and technology details */
-
 .slms-about-details {
     max-width: 850px;
     margin: 0 auto;
@@ -729,9 +724,7 @@
     text-align: center;
 }
 
-
 /* View More / View Less button */
-
 .slms-about-toggle-wrapper {
     margin: 28px auto;
     text-align: center;
@@ -775,9 +768,7 @@
     display: none;
 }
 
-
 /* Responsive design */
-
 @media (max-width: 768px) {
     .slms-about {
         margin-top: 25px;
@@ -835,4 +826,3 @@
         padding: 11px 23px;
     }
 }
-

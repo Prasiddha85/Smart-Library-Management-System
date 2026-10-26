@@ -13,20 +13,16 @@
 <section class="member-welcome">
     <div class="hero-content">
         <p class="welcome-label">YOUR PERSONAL LIBRARY</p>
-
         <h1>Welcome to Your Library</h1>
-
         <p class="welcome-description">
             Discover your next great read, explore new ideas,
             and let every book take you somewhere new.
         </p>
-
         <a href="#discover-books" class="btn slms-primary-btn">
             Explore Books <span aria-hidden="true">↓</span>
         </a>
     </div>
 </section>
-
 
 <!-- Manage Your Library -->
 <section class="member-dashboard-section">
@@ -37,7 +33,6 @@
     </div>
 
     <div class="row g-4">
-
         <!-- My Borrowings -->
         <div class="col-md-6 col-xl-4">
             <div class="member-card">
@@ -53,11 +48,11 @@
             </div>
         </div>
 
-        <!-- My Reservations -->
+        <!-- My Purchases -->
         <div class="col-md-6 col-xl-4">
             <div class="member-card">
                 <div class="member-card-icon" aria-hidden="true">🔖</div>
-                <h3>My Purchasess</h3>
+                <h3>My Purchases</h3>
                 <p>
                     Keep track of the books you've purchased
                     from the library.
@@ -80,15 +75,11 @@
                 </a>
             </div>
         </div>
-
     </div>
-
 </section>
-
 
 <!-- Discover Books -->
 <section class="discover-books-section" id="discover-books">
-
     <div class="discover-books-heading">
         <div>
             <p class="section-eyebrow">EXPLORE THE COLLECTION</p>
@@ -102,18 +93,13 @@
     </div>
 
     <div class="row g-4">
-
         <!-- The Alchemist -->
         <div class="col-6 col-md-4 col-lg-3">
-            <a href="{% url 'books' %}" class="discover-book-link"
-               aria-label="Browse the Book Catalogue">
+            <a href="{% url 'books' %}" class="discover-book-link" aria-label="Browse the Book Catalogue">
                 <article class="discover-book-card">
                     <div class="sample-book-cover">
-                        <img src="{% static 'images/the_alchemist.jpg' %}"
-                             alt="The Alchemist book cover"
-                             loading="lazy">
+                        <img src="{% static 'images/the_alchemist.jpg' %}" alt="The Alchemist book cover" loading="lazy">
                     </div>
-
                     <div class="discover-book-info">
                         <h4>The Alchemist</h4>
                         <p>Paulo Coelho</p>
@@ -124,15 +110,11 @@
 
         <!-- Atomic Habits -->
         <div class="col-6 col-md-4 col-lg-3">
-            <a href="{% url 'books' %}" class="discover-book-link"
-               aria-label="Browse the Book Catalogue">
+            <a href="{% url 'books' %}" class="discover-book-link" aria-label="Browse the Book Catalogue">
                 <article class="discover-book-card">
                     <div class="sample-book-cover">
-                        <img src="{% static 'images/atomic_habits.jpg' %}"
-                             alt="Atomic Habits book cover"
-                             loading="lazy">
+                        <img src="{% static 'images/atomic_habits.jpg' %}" alt="Atomic Habits book cover" loading="lazy">
                     </div>
-
                     <div class="discover-book-info">
                         <h4>Atomic Habits</h4>
                         <p>James Clear</p>
@@ -143,15 +125,11 @@
 
         <!-- 1984 -->
         <div class="col-6 col-md-4 col-lg-3">
-            <a href="{% url 'books' %}" class="discover-book-link"
-               aria-label="Browse the Book Catalogue">
+            <a href="{% url 'books' %}" class="discover-book-link" aria-label="Browse the Book Catalogue">
                 <article class="discover-book-card">
                     <div class="sample-book-cover">
-                        <img src="{% static 'images/1984.jpg' %}"
-                             alt="1984 book cover"
-                             loading="lazy">
+                        <img src="{% static 'images/1984.jpg' %}" alt="1984 book cover" loading="lazy">
                     </div>
-
                     <div class="discover-book-info">
                         <h4>1984</h4>
                         <p>George Orwell</p>
@@ -162,15 +140,11 @@
 
         <!-- The Hobbit -->
         <div class="col-6 col-md-4 col-lg-3">
-            <a href="{% url 'books' %}" class="discover-book-link"
-               aria-label="Browse the Book Catalogue">
+            <a href="{% url 'books' %}" class="discover-book-link" aria-label="Browse the Book Catalogue">
                 <article class="discover-book-card">
                     <div class="sample-book-cover">
-                        <img src="{% static 'images/the_hobbit.jpg' %}"
-                             alt="The Hobbit book cover"
-                             loading="lazy">
+                        <img src="{% static 'images/the_hobbit.jpg' %}" alt="The Hobbit book cover" loading="lazy">
                     </div>
-
                     <div class="discover-book-info">
                         <h4>The Hobbit</h4>
                         <p>J. R. R. Tolkien</p>
@@ -178,15 +152,12 @@
                 </article>
             </a>
         </div>
-
     </div>
 </section>
-
 
 <!-- Membership Spotlight -->
 <section class="membership-spotlight">
     <div class="membership-spotlight-content">
-
         <p class="membership-spotlight-label">
             BECOME A PART OF OUR COMMUNITY
         </p>
@@ -199,16 +170,13 @@
             everyone can discover the joy of reading.
         </p>
 
-        <a href="{% url 'membership-plans' %}"
-           class="membership-spotlight-btn">
+        <a href="{% url 'membership-plans' %}" class="membership-spotlight-btn">
             Explore Membership
             <span aria-hidden="true">→</span>
         </a>
-
     </div>
 
-    <div class="membership-spotlight-decoration"
-         aria-hidden="true">
+    <div class="membership-spotlight-decoration" aria-hidden="true">
         <span class="membership-book book-one">BOOKS</span>
         <span class="membership-book book-two">READ</span>
         <span class="membership-book book-three">GROW</span>
@@ -216,13 +184,9 @@
     </div>
 </section>
 
-
-
-
-
+<!-- About Section -->
 <section class="slms-about" id="about-us">
     <div class="slms-about-inner">
-
         <div class="slms-about-heading">
             <span class="slms-about-eyebrow">OUR STORY</span>
 
@@ -260,13 +224,7 @@
 
         <!-- View More button appears before the details -->
         <div class="slms-about-toggle-wrapper">
-            <button
-                type="button"
-                class="slms-about-button"
-                id="slms-about-toggle"
-                aria-expanded="false"
-                aria-controls="slms-about-more"
-            >
+            <button type="button" class="slms-about-button" id="slms-about-toggle" aria-expanded="false" aria-controls="slms-about-more">
                 View More
             </button>
         </div>
@@ -296,7 +254,6 @@
                 API documentation.
             </p>
         </div>
-
     </div>
 </section>
 
@@ -308,8 +265,7 @@
         if (!button || !details) return;
 
         button.addEventListener("click", function () {
-            const expanded =
-                button.getAttribute("aria-expanded") === "true";
+            const expanded = button.getAttribute("aria-expanded") === "true";
 
             details.hidden = expanded;
             button.setAttribute("aria-expanded", String(!expanded));
@@ -317,10 +273,5 @@
         });
     })();
 </script>
-
-
-
-            
-
 
 {% endblock %}
